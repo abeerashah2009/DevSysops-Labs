@@ -1,0 +1,14 @@
+Task 8 - Ansible Orchestration and Rolling Deployment
+
+- Bootstrap playbook configured with always tag.
+- Common, Redis and web roles tagged.
+- Web deployment configured with serial: 1.
+- Bootstrap verified on all inventory nodes.
+- Drift simulated on web2 and detected using check mode and diff.
+- Web2 configuration successfully restored.
+- Release 1.1.0 deployed sequentially to web1 and web2.
+- Invalid Nginx listen value rejected by configuration validation on web1.
+- Web2 remained untouched during web1 failure.
+- Valid configuration restored successfully.
+- Final website, Redis backend and Nginx configuration verified.
+- Final idempotence checked.

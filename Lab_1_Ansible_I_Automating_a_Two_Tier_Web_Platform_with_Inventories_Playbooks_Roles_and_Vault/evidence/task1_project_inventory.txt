@@ -1,0 +1,27 @@
+Task 1: Project Layout, ansible.cfg and Grouped Inventory
+
+Status: PASSED
+
+Ansible configuration:
+- Project-local ansible.cfg detected.
+- Inventory: inventory/hosts.yml
+- Remote user: ansible
+- Python interpreter: auto_silent
+
+Inventory groups:
+- lab
+  - web
+    - web1: SSH 2221, HTTP 8081
+    - web2: SSH 2222, HTTP 8082
+  - db
+    - db1: SSH 2223
+
+Global variables:
+- ansible_host: 127.0.0.1
+- env_name: lab
+
+Verification:
+- ansible --version: configuration file detected
+- ansible-inventory --graph: passed
+- ansible-inventory --host web2: passed
+- ansible-config dump --only-changed: passed

@@ -1,0 +1,63 @@
+---
+- name: Configure baseline settings on all managed nodes
+  hosts: all
+  become: true
+  gather_facts: true
+
+  vars:
+    baseline_packages:
+      - curl
+      - htop
+      - tree
+      - less
+
+    admin_group: devops
+
+    admin_users:
+      - name: alice
+        comment: "Alice Admin"
+      - name: bob
+        comment: "Bob Operator"
+
+  tasks:
+    - name: Install baseline packages
+      ansible.builtin.apt:
+        name: "{{ baseline_packages }}"
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Create devops admin group
+      ansible.builtin.group:
+        name: "{{ admin_group }}"
+        state: present
+
+    - name: Create admin users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        comment: "{{ item.comment }}"
+        shell: /bin/bash
+        groups: "{{ admin_group }}"
+        append: true
+        state: present
+      loop: "{{ admin_users }}"
+      loop_control:
+        label: "{{ item.name }}"
+
+    - name: Configure validated devops sudoers file
+      ansible.builtin.copy:
+        dest: /etc/sudoers.d/devops
+        content: |
+          %devops ALL=(root) NOPASSWD: /usr/sbin/service nginx *, /usr/sbin/service redis-server *
+        owner: root
+        group: root
+        mode: "0440"
+        validate: "visudo -cf %s"
+
+    - name: Configure managed message of the day
+      ansible.builtin.template:
+        src: templates/motd.j2
+        dest: /etc/motd
+        owner: root
+        group: root
+        mode: "0644"

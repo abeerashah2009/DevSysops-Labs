@@ -1,0 +1,44 @@
+---
+- name: Demonstrate Ansible variables and facts
+  hosts: all
+  gather_facts: true
+
+  tasks:
+    - name: Display effective banner color
+      ansible.builtin.debug:
+        msg: "Host {{ inventory_hostname }} uses banner color {{ app_banner_color }}"
+
+    - name: Display environment and group membership
+      ansible.builtin.debug:
+        msg:
+          - "Environment: {{ env_name }}"
+          - "Groups: {{ group_names }}"
+          - "Web group hosts: {{ groups['web'] }}"
+
+    - name: Check managed MOTD file
+      ansible.builtin.stat:
+        path: /etc/motd
+      register: motd_status
+
+    - name: Display MOTD status
+      ansible.builtin.debug:
+        msg: "MOTD exists on {{ inventory_hostname }}: {{ motd_status.stat.exists }}"
+
+    - name: Display special host banner
+      ansible.builtin.debug:
+        msg: "This host has the lightgreen banner setting."
+      when: app_banner_color == "lightgreen"
+
+    - name: Display vCPU information for web hosts
+      ansible.builtin.debug:
+        msg: "{{ item }} has {{ hostvars[item]['ansible_processor_vcpus'] }} vCPU(s)"
+      loop: "{{ groups['web'] }}"
+      run_once: true
+
+    - name: Verify all nodes are running Ubuntu 22.04
+      ansible.builtin.assert:
+        that:
+          - ansible_distribution == "Ubuntu"
+          - ansible_distribution_version is version("22.04", "==")
+        fail_msg: "{{ inventory_hostname }} is not running Ubuntu 22.04."
+        success_msg: "{{ inventory_hostname }} is running Ubuntu 22.04."

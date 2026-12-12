@@ -1,0 +1,30 @@
+Task 5: Deploy Nginx Web Tier
+
+Deployment:
+- Nginx installed on web1 and web2.
+- Custom web root: /var/www/lab
+- Custom index page deployed from index.html.j2.
+- Nginx site configuration deployed from site.conf.j2.
+- Lab site enabled and default site disabled.
+- nginx -t validation passed on both web nodes before reload.
+- Nginx reload handler completed successfully.
+
+HTTP verification:
+- web1 home page: Served by web1
+- web1 environment: lab
+- web1 release: 1.0.0
+- web1 background: lightblue
+- web1 health endpoint: ok web1
+
+- web2 home page: Served by web2
+- web2 environment: lab
+- web2 release: 1.0.0
+- web2 background: lightgreen
+- web2 health endpoint: ok web2
+
+Idempotence:
+- First deployment: changed=8 on each web node.
+- Second deployment: changed=0 on each web node.
+- Second run completed without errors or handler execution.
+
+Result: Task 5 deployment, HTTP checks, health checks, configuration validation, and idempotence passed.

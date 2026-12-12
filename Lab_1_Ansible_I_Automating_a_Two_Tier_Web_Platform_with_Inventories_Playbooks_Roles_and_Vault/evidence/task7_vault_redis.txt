@@ -1,0 +1,14 @@
+Task 7 - Ansible Vault and Redis Cache Tier
+
+- Generated a protected Ansible Vault password file.
+- Encrypted Redis password using Ansible Vault.
+- Verified vault file contains no plaintext password.
+- Created Redis role and deployed Redis on db1.
+- Redis bind address: 0.0.0.0
+- Redis port: 6379
+- Authenticated Redis test from web1: PONG
+- Authenticated Redis test from web2: PONG
+- Unauthenticated Redis access rejected with NOAUTH.
+- Web environment files deployed with root:www-data ownership and 0640 permissions.
+- Both websites display cache backend db1:6379.
+- Ansible deployment completed without failures.

@@ -1,0 +1,62 @@
+TASK 4 - ANSIBLE VARIABLES AND FACTS
+
+Variable files:
+- inventory/group_vars/all/main.yml
+- inventory/group_vars/web.yml
+- inventory/host_vars/web2.yml
+
+1. Variable precedence verification
+
+Global variable:
+app_banner_color: lightgrey
+
+Web group variable:
+app_banner_color: lightblue
+
+Web2 host variable:
+app_banner_color: lightgreen
+
+Observed effective values:
+- db1: lightgrey
+- web1: lightblue
+- web2: lightgreen
+
+2. Extra variable precedence
+
+Command:
+ansible-playbook playbooks/vars_demo.yml -e "app_banner_color=red"
+
+Observed:
+- db1: red
+- web1: red
+- web2: red
+
+Command-line extra variable overrode inventory variables.
+
+3. Facts and magic variables
+- Environment: lab
+- Web group hosts: web1, web2
+- MOTD exists on all three nodes.
+- web1: 2 vCPUs
+- web2: 2 vCPUs
+
+4. Operating system assertion
+- web1: Ubuntu 22.04 passed.
+- web2: Ubuntu 22.04 passed.
+- db1: Ubuntu 22.04 passed.
+
+5. Playbook
+playbooks/vars_demo.yml
+
+Syntax check:
+Passed.
+
+Execution:
+- No failed tasks.
+- No unreachable hosts.
+- No configuration changes.
+
+RESULT:
+Variable precedence, Ansible facts, group membership,
+MOTD status, vCPU information, and OS assertions
+verified successfully.

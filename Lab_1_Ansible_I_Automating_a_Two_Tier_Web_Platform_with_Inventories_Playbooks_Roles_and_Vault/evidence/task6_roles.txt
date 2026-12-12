@@ -1,0 +1,29 @@
+Task 6: Refactor Playbooks into Reusable Roles
+
+Role structure:
+- common role created.
+- webserver role created.
+- Common defaults, tasks, and MOTD template configured.
+- Webserver defaults, tasks, handlers, and templates configured.
+- Root site.yml created to execute both roles.
+
+Validation:
+- site.yml syntax check passed.
+- Task list displayed 5 common tasks and 7 webserver tasks.
+- Role-based playbook executed successfully.
+
+Idempotence:
+- db1: ok=6 changed=0 failed=0
+- web1: ok=14 changed=0 failed=0
+- web2: ok=14 changed=0 failed=0
+- No handlers were triggered.
+
+HTTP verification after refactoring:
+- web1 served correct page, environment lab, release 1.0.0.
+- web1 background color: lightblue.
+- web1 health endpoint: ok web1.
+- web2 served correct page, environment lab, release 1.0.0.
+- web2 background color: lightgreen.
+- web2 health endpoint: ok web2.
+
+Result: Reusable role refactoring, zero-change execution, and HTTP verification passed.

@@ -1,0 +1,40 @@
+TASK 2: BOOTSTRAP AND AD-HOC ANSIBLE COMMANDS
+
+CONTROL NODE
+OS: Ubuntu 24.04.5
+Python: 3.12.3
+Ansible Core: 2.15.13
+Docker image: ansible-lab-node:22.04
+
+MANAGED NODES
+web1: 127.0.0.1:2221 - Ubuntu 22.04.5 LTS
+web2: 127.0.0.1:2222 - Ubuntu 22.04.5 LTS
+db1:  127.0.0.1:2223 - Ubuntu 22.04.5 LTS
+
+SSH AND SUDO
+SSH key authentication verified on web1, web2 and db1.
+Passwordless sudo verified on all three nodes.
+
+PYTHON BOOTSTRAP
+Playbook: playbooks/bootstrap.yml
+First run: changed=1 on each node.
+Second run: changed=0 on each node.
+Python 3.10.12 verified on all managed nodes.
+
+AD-HOC VERIFICATION
+Ansible ping: SUCCESS on all 3 nodes.
+Web hostnames: web1 and web2 verified.
+htop: installed on db1.
+Repeated htop installation: no changes.
+APT module documentation: verified.
+
+FAILURE AND RECOVERY TESTS
+Stopped db1: expected SSH connection failure.
+Restarted db1: Ansible ping successful.
+Root SSH login: denied as expected.
+Ansible user SSH connection: verified.
+Final ping count: 3 successful nodes.
+
+RESULT
+Task 2 bootstrap and ad-hoc checks completed.
+All three managed nodes are reachable and operational.

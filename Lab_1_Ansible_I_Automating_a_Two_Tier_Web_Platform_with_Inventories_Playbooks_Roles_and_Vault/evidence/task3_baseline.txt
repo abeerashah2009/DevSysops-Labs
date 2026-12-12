@@ -1,0 +1,60 @@
+TASK 3 - BASELINE CONFIGURATION
+
+Target hosts:
+- web1
+- web2
+- db1
+
+Playbook:
+playbooks/baseline.yml
+
+1. Baseline packages
+- curl
+- htop
+- tree
+- less
+
+2. Admin group and users
+- Created devops group on all three nodes.
+- Created user alice on all three nodes.
+- Created user bob on all three nodes.
+- Verified both users belong to the devops group.
+
+3. Sudoers configuration
+- Managed file: /etc/sudoers.d/devops
+- Owner: root
+- Group: root
+- Permissions: 0440
+- visudo validation: parsed OK on all three nodes.
+
+4. Invalid sudoers validation test
+- Attempted to install invalid sudoers content on web1.
+- Ansible rejected the content with "failed to validate".
+- Follow-up stat check confirmed:
+  exists: false
+- Invalid sudoers file was not installed.
+
+5. Managed MOTD
+- Used playbooks/templates/motd.j2.
+- Verified hostname, environment, OS version, and groups.
+
+Observed output:
+web1: Ubuntu 22.04, groups lab, web
+web2: Ubuntu 22.04, groups lab, web
+db1: Ubuntu 22.04, groups db, lab
+
+6. Playbook execution
+First run:
+- web1: ok=6 changed=5 failed=0
+- web2: ok=6 changed=5 failed=0
+- db1: ok=6 changed=5 failed=0
+
+Second run (idempotence):
+- web1: ok=6 changed=0 failed=0
+- web2: ok=6 changed=0 failed=0
+- db1: ok=6 changed=0 failed=0
+
+RESULT:
+Baseline configuration applied successfully.
+All three nodes passed the second idempotence run.
+Admin users, sudoers configuration, and MOTD verified.

@@ -1,0 +1,20 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Ansible generated files
+*.retry
+
+# Sensitive Vault files
+.vault_pass
+vault-password.txt
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
+inventory/group_vars/all/vault.yml
