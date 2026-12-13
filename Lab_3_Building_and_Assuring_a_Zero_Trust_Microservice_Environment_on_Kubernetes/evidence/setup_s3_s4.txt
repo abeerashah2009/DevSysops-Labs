@@ -1,0 +1,28 @@
+===== CLI PATHS =====
+/usr/local/bin/kind
+/usr/local/bin/kubectl
+/usr/local/bin/helm
+/usr/local/bin/linkerd
+/usr/local/bin/trivy
+/home/ubuntu/.kubescape/bin/kubescape
+
+===== CLI VERSIONS =====
+kind v0.23.0 go1.21.10 linux/amd64
+Client Version: v1.29.4
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+v3.14.4+g81c902a
+stable-2.14.10
+Version: 0.69.3
+Your current version is: v4.0.21
+3.0.9
+
+===== KEYCLOAK HOSTNAME =====
+127.0.0.1       keycloak
+
+===== SYSTEM RESOURCES =====
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.4Gi       204Mi        13Mi       2.4Gi       2.3Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G  9.2G   19G  33% /
+2

@@ -1,0 +1,18 @@
+Task 7 - OIDC user access with Keycloak and oauth2-proxy
+Keycloak: 24.0.4
+oauth2-proxy: v7.6.0
+Realm: zt
+Client: shop-admin-api
+Admin group: shop-admins
+Alice: group member
+Bob: no admin group
+
+Access decisions:
+No token: 401
+Alice: 200
+Bob: 403
+Tampered token: 401 (rejected)
+Alice API response: zt-shop admin API: refunds console
+
+Token lifetime: 300 seconds
+Audience includes shop-admin-api

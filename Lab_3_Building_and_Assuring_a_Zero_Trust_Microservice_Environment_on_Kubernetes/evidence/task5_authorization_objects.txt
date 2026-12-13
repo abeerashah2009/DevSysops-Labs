@@ -1,0 +1,11 @@
+NAME                                     PORT   PROTOCOL
+server.policy.linkerd.io/orders-http     8080   HTTP/1
+server.policy.linkerd.io/payments-http   8080   HTTP/1
+
+NAME                                                          AGE
+authorizationpolicy.policy.linkerd.io/orders-allow-frontend   4m31s
+authorizationpolicy.policy.linkerd.io/payments-allow-orders   3m59s
+
+NAME                                                        AGE
+meshtlsauthentication.policy.linkerd.io/frontend-identity   4m31s
+meshtlsauthentication.policy.linkerd.io/orders-identity     3m59s

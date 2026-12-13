@@ -1,0 +1,15 @@
+# Downloaded tools and temporary files
+/bin/*
+!/bin/.gitkeep
+*.tmp
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets and local environment files
+.env
+*.pem
+*cookie-secret*

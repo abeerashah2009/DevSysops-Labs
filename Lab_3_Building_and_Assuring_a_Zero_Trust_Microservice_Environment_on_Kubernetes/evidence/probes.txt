@@ -1,0 +1,12 @@
+P01 | PASS | Frontend to Orders allowed | 200
+P02 | PASS | Frontend to Payments isolated | blocked
+P03 | PASS | Untrusted to Orders blocked | 000
+P04 | PASS | Worker to Payments allowed | 200
+P05 | PASS | Rogue identity denied over mTLS | yes
+P06 | PASS | Frontend mTLS identity | yes
+P07 | PASS | Kyverno latest-image denial evidence | yes
+P08 | PASS | OAuth2 proxy unauthenticated denial | denied
+P09 | PASS | Orders service account | present
+P10 | PASS | Default deny policy | present
+P11 | PASS | Orders authorization policy | present
+P12 | PASS | Vault running | running

@@ -1,0 +1,52 @@
+===== VAULT STATUS =====
+Key             Value
+---             -----
+Seal Type       shamir
+Initialized     true
+Sealed          false
+Total Shares    1
+Threshold       1
+Version         1.16.1
+Build Date      2024-04-03T12:35:53Z
+Storage Type    inmem
+Cluster Name    vault-cluster-385b2953
+Cluster ID      6dbf3e96-43ea-2c78-3e58-cfd064e0b409
+HA Enabled      false
+
+===== VAULT NETWORK POLICY =====
+NAME                            POD-SELECTOR             AGE
+orders-worker-egress-to-vault   app=orders,tier=worker   65s
+
+===== KUBERNETES AUTH ROLE =====
+Key                                         Value
+---                                         -----
+alias_name_source                           serviceaccount_uid
+bound_service_account_names                 [orders]
+bound_service_account_namespace_selector    n/a
+bound_service_account_namespaces            [zt-shop]
+max_ttl                                     30m
+policies                                    [payments-read]
+token_bound_cidrs                           []
+token_explicit_max_ttl                      0s
+token_max_ttl                               30m
+token_no_default_policy                     false
+token_num_uses                              0
+token_period                                0s
+token_policies                              [payments-read]
+token_ttl                                   15m
+token_type                                  default
+ttl                                         15m
+
+===== LEAST PRIVILEGE POLICY =====
+path "secret/data/zt-shop/payments" {
+  capabilities = ["read"]
+}
+
+===== WORKER TOKEN LOOKUP =====
+{
+  "ttl": 833,
+  "policies": [
+    "default",
+    "payments-read"
+  ]
+}

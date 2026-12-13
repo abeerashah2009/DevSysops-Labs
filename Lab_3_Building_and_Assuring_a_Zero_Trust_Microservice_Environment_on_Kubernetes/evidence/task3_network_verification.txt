@@ -1,0 +1,17 @@
+===== NETWORK POLICIES =====
+NAME                                  POD-SELECTOR             AGE
+allow-dns-egress                      <none>                   96s
+default-deny-all                      <none>                   2m44s
+frontend-egress-to-orders             app=frontend             2m23s
+orders-api-ingress-from-frontend      app=orders,tier=api      2m23s
+orders-worker-egress-to-payments      app=orders,tier=worker   59s
+payments-ingress-from-orders-worker   app=payments,tier=api    59s
+
+===== DNS VERIFICATION =====
+orders-api: 3 open orders
+
+===== NETWORK MICRO-SEGMENTATION TEST MATRIX =====
+frontend -> orders (allow)       200
+frontend -> payments (deny)      000
+worker -> payments (allow)       200
+attacker -> payments (deny)      000

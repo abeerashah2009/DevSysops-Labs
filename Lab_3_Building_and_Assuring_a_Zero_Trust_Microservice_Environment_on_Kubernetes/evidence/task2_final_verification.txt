@@ -1,0 +1,37 @@
+===== KYVERNO POLICIES =====
+NAME                          ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE    MESSAGE
+zt-dedicated-serviceaccount   true        true         Enforce           True    103s   Ready
+zt-disallow-privileged        true        true         Enforce           True    103s   Ready
+zt-no-privilege-escalation    true        true         Enforce           True    103s   Ready
+zt-pinned-images              true        true         Enforce           True    103s   Ready
+
+===== ZT-SHOP PODS =====
+NAME                             READY   STATUS    RESTARTS   AGE   APP        TIER
+frontend-b7d769dcd-nnmlv         1/1     Running   0          55s   frontend
+orders-788456cbb4-sc8db          1/1     Running   0          54s   orders     api
+orders-worker-5f848f74d5-2b59k   1/1     Running   0          54s   orders     worker
+payments-856db9d6c7-b2m44        1/1     Running   0          54s   payments   api
+
+===== SERVICES =====
+NAME       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+orders     ClusterIP   10.96.177.75    <none>        80/TCP    54s
+payments   ClusterIP   10.96.153.251   <none>        80/TCP    54s
+
+===== UNTRUSTED ACCESS TEST =====
+payments-api: card processing OK
+
+===== POLICY REPORT =====
+NAME                                   KIND         NAME                             PASS   FAIL   WARN   ERROR   SKIP   AGE
+07f55ab1-9397-42be-8c53-752887c5835f   Deployment   orders-worker                    6      0      0      0       0      45s
+0b7d9534-41df-4dd5-bfaf-d679f289487c   Pod          orders-788456cbb4-sc8db          6      0      0      0       0      45s
+258756ba-3d5a-4d4a-aac9-cea5a4f12ea8   ReplicaSet   frontend-b7d769dcd               6      0      0      0       0      15s
+295576f0-49ee-4b03-81e2-727e13d02b16   Deployment   frontend                         6      0      0      0       0      46s
+3615b2f0-8aa6-4a04-95b1-9f8e843d743c   Pod          payments-856db9d6c7-b2m44        6      0      0      0       0      44s
+90f26f94-123a-4767-bf87-51a3074505fc   ReplicaSet   orders-worker-5f848f74d5         6      0      0      0       0      15s
+947e709c-bfb7-4aef-acb6-09aca925d85b   Pod          orders-worker-5f848f74d5-2b59k   6      0      0      0       0      45s
+a6ab8a05-501f-4db6-ab09-b64e39329f51   Deployment   payments                         6      0      0      0       0      45s
+b95dbcc0-2264-4470-be58-843326c17de2   ReplicaSet   orders-788456cbb4                6      0      0      0       0      15s
+ba151978-76e1-479f-b19d-fb759c691552   ReplicaSet   payments-856db9d6c7              6      0      0      0       0      14s
+ba82fbca-db39-417b-ab22-1f7eecb3dae1   Pod          frontend-b7d769dcd-nnmlv         6      0      0      0       0      45s
+eb2d3267-d878-42b5-8562-ed7bff04f85b   Deployment   orders                           6      0      0      0       0      45s
+0

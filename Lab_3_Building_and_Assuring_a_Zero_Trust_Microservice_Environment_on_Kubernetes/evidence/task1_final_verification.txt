@@ -1,0 +1,26 @@
+Task 1: Policy-Capable Kubernetes Cluster
+2026-12-13T07:40:36+00:00
+
+===== KUBERNETES VERSION =====
+Client Version: v1.36.2
+Kustomize Version: v5.8.1
+Server Version: v1.29.4
+
+===== NODE STATUS =====
+NAME               STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+zt-control-plane   Ready    control-plane   12m   v1.29.4   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.15
+
+===== SYSTEM PODS =====
+NAME                                       READY   STATUS    RESTARTS   AGE   IP                NODE               NOMINATED NODE   READINESS GATES
+calico-kube-controllers-787f445f84-wvbx4   1/1     Running   0          11m   192.168.252.132   zt-control-plane   <none>           <none>
+calico-node-r47k8                          1/1     Running   0          11m   172.18.0.2        zt-control-plane   <none>           <none>
+coredns-76f75df574-8vttr                   1/1     Running   0          12m   192.168.252.130   zt-control-plane   <none>           <none>
+coredns-76f75df574-nrn9x                   1/1     Running   0          12m   192.168.252.129   zt-control-plane   <none>           <none>
+etcd-zt-control-plane                      1/1     Running   0          12m   172.18.0.2        zt-control-plane   <none>           <none>
+kube-apiserver-zt-control-plane            1/1     Running   0          12m   172.18.0.2        zt-control-plane   <none>           <none>
+kube-controller-manager-zt-control-plane   1/1     Running   0          12m   172.18.0.2        zt-control-plane   <none>           <none>
+kube-proxy-4bvp8                           1/1     Running   0          12m   172.18.0.2        zt-control-plane   <none>           <none>
+kube-scheduler-zt-control-plane            1/1     Running   0          12m   172.18.0.2        zt-control-plane   <none>           <none>
+
+===== CALICO CONFIGURATION =====
+true
