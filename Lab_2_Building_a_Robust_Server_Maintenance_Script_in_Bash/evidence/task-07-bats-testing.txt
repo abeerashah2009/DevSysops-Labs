@@ -1,0 +1,29 @@
+TASK 7: AUTOMATED TESTING WITH BATS
+Sun Dec 13 06:54:37 UTC 2026
+
+REGRESSION TEST
+Temporarily removed 10# from config.sh.
+Test 16 correctly failed because stderr was detected.
+Restored original config.sh with 10#.
+
+FINAL BATS TEST RESULTS
+1..16
+ok 1 -h prints usage and exits 0
+ok 2 missing action exits 2
+ok 3 unknown option exits 2
+ok 4 -c without argument exits 2
+ok 5 unknown action exits 2
+ok 6 unknown config key exits 3
+ok 7 non-numeric RETENTION_DAYS exits 3
+ok 8 config values are never executed
+ok 9 dry-run rotate changes nothing
+ok 10 rotate compresses and truncates large logs only
+ok 11 rotate prunes archives older than RETENTION_DAYS
+ok 12 backup creates a verified archive without *.tmp files
+ok 13 backup keeps only BACKUP_KEEP archives
+ok 14 second instance is refused with exit 4
+ok 15 failing health check exits 10
+ok 16 _require_int handles leading zeros and rejects text
+
+SHELLCHECK RESULTS
+shellcheck clean

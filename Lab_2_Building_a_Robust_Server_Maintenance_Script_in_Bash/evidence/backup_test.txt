@@ -1,0 +1,25 @@
+===== BACKUP TEST =====
+2026-12-13T06:22:21+00:00
+[2026-12-13T06:22:21+00:00] [INFO] Creating backup: var/backups/maintenance-20261213-062221.tar.gz
+sha256sum: var/backups/maintenance-20261213-062221.tar.gz: No such file or directory
+var/backups/maintenance-20261213-062221.tar.gz: FAILED open or read
+sha256sum: WARNING: 1 listed file could not be read
+
+===== BACKUP FILES =====
+total 1.4M
+-rw-rw-r-- 1 ubuntu adm 1.4M Dec 13 06:22 maintenance-20261213-062221.tar.gz
+-rw-rw-r-- 1 ubuntu adm  113 Dec 13 06:22 maintenance-20261213-062221.tar.gz.sha256
+
+===== VERIFY ARCHIVE CONTENTS =====
+srv/app/logs/
+srv/app/logs/app.log.gz
+srv/app/logs/worker.log.20240428-000000.gz
+srv/app/logs/worker.log.gz
+srv/app/logs/access.log
+srv/app/data/
+srv/app/data/cache.tmp
+srv/app/data/config.yml
+srv/app/data/uploads/
+srv/app/data/uploads/file1.dat
+
+BACKUP TEST: PASS

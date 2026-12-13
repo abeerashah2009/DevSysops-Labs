@@ -1,0 +1,4 @@
+Dec 13 06:28:23 ip-172-31-10-173 maint-sh[43582]: [INFO] skeleton started
+Dec 13 06:28:23 ip-172-31-10-173 maint-sh[43585]: [DEBUG] this line only appears with VERBOSE=1
+Dec 13 06:28:23 ip-172-31-10-173 maint-sh[43588]: [WARN] this is a warning
+Dec 13 06:28:23 ip-172-31-10-173 maint-sh[43592]: [ERROR] line 18: 'ls /nonexistent/path' exited with status 2

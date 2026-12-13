@@ -1,0 +1,18 @@
+===== ROTATION TEST =====
+2026-12-13T06:21:39+00:00
+[2026-12-13T06:21:39+00:00] [INFO] Starting log rotation in srv/app/logs
+===== LOG SUMMARY =====
+worker.log: total=40000 info=28624 warn=5757 error=5619
+access.log: total=200 info=146 warn=22 error=32
+app.log: total=60000 info=42997 warn=8506 error=8497
+srv/app/logs/app.log.20240101-000000.gz
+[2026-12-13T06:21:40+00:00] [INFO] Log rotation completed.
+
+===== VERIFY ARCHIVES =====
+-rw-rw-r-- 1 ubuntu adm 473K Dec 13 06:13 srv/app/logs/app.log.gz
+-rw-rw-r-- 1 ubuntu adm   39 Dec 10 06:13 srv/app/logs/worker.log.20240428-000000.gz
+-rw-rw-r-- 1 ubuntu adm 316K Dec 13 06:13 srv/app/logs/worker.log.gz
+Large app.log compressed: PASS
+Large worker.log compressed: PASS
+Old archive removed: PASS
+Recent archive retained: PASS

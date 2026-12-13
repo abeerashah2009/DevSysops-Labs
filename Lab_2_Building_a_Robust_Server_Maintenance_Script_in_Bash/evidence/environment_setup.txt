@@ -1,0 +1,9 @@
+Lab: Lab 2 - Robust Server Maintenance Script
+Date: 2026-12-13T06:13:19+00:00
+User: ubuntu
+Groups: adm cdrom sudo dip lxd ubuntu
+LAB: /home/ubuntu/DevSysops-Labs/Lab_2_Building_a_Robust_Server_Maintenance_Script_in_Bash
+Bash: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+ShellCheck: version: 0.9.0
+Bats: Bats 1.10.0
+Cron: active

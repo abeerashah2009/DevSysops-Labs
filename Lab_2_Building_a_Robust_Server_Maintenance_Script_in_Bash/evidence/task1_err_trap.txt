@@ -1,0 +1,5 @@
+2026-12-13 06:28:07 [INFO ] skeleton started
+2026-12-13 06:28:07 [WARN ] this is a warning
+ls: cannot access '/nonexistent/path': No such file or directory
+2026-12-13 06:28:07 [ERROR] line 18: 'ls /nonexistent/path' exited with status 2
+exit=2

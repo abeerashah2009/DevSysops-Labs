@@ -1,0 +1,45 @@
+TASK 8 - CRON SCHEDULING EVIDENCE
+Date: Sun Dec 13 07:04:46 UTC 2026
+
+1. ShellCheck
+PASS: install-cron.sh clean
+
+2. Cron configuration
+# BEGIN maint-lab
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+MAILTO=""
+30 2 * * * timeout 1800 /home/ubuntu/DevSysops-Labs/Lab_2_Building_a_Robust_Server_Maintenance_Script_in_Bash/bin/maint.sh -c /home/ubuntu/DevSysops-Labs/Lab_2_Building_a_Robust_Server_Maintenance_Script_in_Bash/etc/maint.conf all >> /home/ubuntu/DevSysops-Labs/Lab_2_Building_a_Robust_Server_Maintenance_Script_in_Bash/var/log/cron.log 2>&1
+# END maint-lab
+Marker count: 1
+
+3. Cron execution log
+2026-12-13 07:04:19 [INFO ] HEALTH OK:   filesystem /boot/efi is 6% full
+2026-12-13 07:04:19 [WARN ] journal: 43 error-priority entries in the last hour
+2026-12-13 07:04:19 [WARN ] health: 1 check(s) failed
+2026-12-13 07:04:19 [INFO ] finished action: health
+2026-12-13 07:04:19 [ERROR] 1 health check(s) failed
+
+4. systemd execution
+Dec 13 07:04:02 ip-172-31-10-173 maint.sh[128519]: 2026-12-13 07:04:02 [INFO ] finished action: health
+Dec 13 07:04:02 ip-172-31-10-173 maint-sh[128671]: [INFO] finished action: health
+Dec 13 07:04:02 ip-172-31-10-173 maint.sh[128519]: 2026-12-13 07:04:02 [INFO ] all done
+Dec 13 07:04:02 ip-172-31-10-173 maint-sh[128675]: [INFO] all done
+Dec 13 07:04:02 ip-172-31-10-173 systemd[1]: maint-lab-once.service: Deactivated successfully.
+
+5. Health failure test
+[ERROR] HEALTH FAIL: HTTP http://127.0.0.1:8080/health.txt returned 000
+[ERROR] 1 health check(s) failed
+[ERROR] HEALTH FAIL: HTTP http://127.0.0.1:8080/health.txt returned 000
+[ERROR] 1 health check(s) failed
+HTTP endpoint restored:
+OK
+
+6. Maintenance report
+2026-12-13 runs_ok=19 errors=18
+
+7. Final verification
+Cron marker count: 1
+PASS: production schedule set
+PASS: cron log exists
+PASS: journal entries present

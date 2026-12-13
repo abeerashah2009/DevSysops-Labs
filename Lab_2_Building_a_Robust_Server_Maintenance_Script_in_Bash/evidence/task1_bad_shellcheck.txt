@@ -1,0 +1,46 @@
+
+In bad.sh line 3:
+for f in $(ls $dir/*.log); do
+         ^--------------^ SC2045 (error): Iterating over ls output is fragile. Use globs.
+              ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean: 
+for f in $(ls "$dir"/*.log); do
+
+
+In bad.sh line 4:
+  echo Processing $f
+                  ^-- SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean: 
+  echo Processing "$f"
+
+
+In bad.sh line 5:
+  cat $f | wc -l
+      ^-- SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean: 
+  cat "$f" | wc -l
+
+
+In bad.sh line 7:
+cd $dir
+^-----^ SC2164 (warning): Use 'cd ... || exit' or 'cd ... || return' in case cd fails.
+   ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean: 
+cd "$dir" || exit
+
+
+In bad.sh line 8:
+rm -rf $dir/tmp/*
+       ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean: 
+rm -rf "$dir"/tmp/*
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2045 -- Iterating over ls output is fragi...
+  https://www.shellcheck.net/wiki/SC2164 -- Use 'cd ... || exit' or 'cd ... |...
+  https://www.shellcheck.net/wiki/SC2086 -- Double quote to prevent globbing ...

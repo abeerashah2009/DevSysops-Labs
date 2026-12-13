@@ -1,0 +1,25 @@
+===== TASK 3.4: CONFIGURATION TESTS =====
+2026-12-13T06:33:05+00:00
+
+===== VALID CONFIGURATION =====
+2026-12-13 06:33:05 [DEBUG] config: ROTATE_MIN_KB=1024
+2026-12-13 06:33:05 [DEBUG] config: SERVICES=cron
+2026-12-13 06:33:05 [INFO ] maint.sh 1.0.0 action=rotate dry_run=0 config=/home/ubuntu/DevSysops-Labs/Lab_2_Building_a_Robust_Server_Maintenance_Script_in_Bash/etc/maint.conf
+exit=1
+
+===== INVALID RETENTION_DAYS =====
+2026-12-13 06:33:05 [ERROR] config: RETENTION_DAYS must be an integer between 1 and 3650 (got 'abc')
+exit=3
+
+===== UNKNOWN KEY =====
+2026-12-13 06:33:05 [ERROR] /tmp/tmp.UeQrkY07ib:22: unknown key: BOGUS_KEY
+exit=3
+
+===== INJECTION ATTEMPT =====
+2026-12-13 06:33:05 [ERROR] config: ROTATE_MIN_KB must be an integer between 1 and 1048576 (got '$(touch /tmp/pwned)')
+exit=3
+ls: cannot access '/tmp/pwned': No such file or directory
+
+===== MISSING CONFIG FILE =====
+2026-12-13 06:33:05 [ERROR] config file not found: /nope.conf
+exit=3

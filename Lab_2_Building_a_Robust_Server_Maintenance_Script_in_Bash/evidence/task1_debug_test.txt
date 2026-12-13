@@ -1,0 +1,2 @@
+===== DEBUG MODE =====
+2026-12-13 06:28:23 [DEBUG] this line only appears with VERBOSE=1

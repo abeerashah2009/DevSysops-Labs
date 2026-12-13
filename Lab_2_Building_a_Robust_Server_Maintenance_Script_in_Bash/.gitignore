@@ -1,0 +1,11 @@
+# Runtime files
+var/backups/*
+var/log/*
+var/run/*
+srv/app/logs/*
+srv/app/data/cache.tmp
+
+# Temporary files
+*.pid
+*.lock
+*.tmp

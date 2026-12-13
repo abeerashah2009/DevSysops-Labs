@@ -1,0 +1,22 @@
+===== SAMPLE DATA GENERATION =====
+2026-12-13T06:14:20+00:00
+
+===== LOG LINE COUNTS =====
+  60000 srv/app/logs/app.log
+  40000 srv/app/logs/worker.log
+    200 srv/app/logs/access.log
+ 100200 total
+
+===== ROTATED LOG ARCHIVES =====
+-rw-rw-r-- 1 ubuntu adm 36 Nov 13 06:13 srv/app/logs/app.log.20240101-000000.gz
+-rw-rw-r-- 1 ubuntu adm 39 Dec 10 06:13 srv/app/logs/worker.log.20240428-000000.gz
+
+===== APPLICATION DATA =====
+srv/app/data/cache.tmp 13 bytes
+srv/app/data/config.yml 33 bytes
+srv/app/data/uploads/file1.dat 200000 bytes
+srv/app/data/uploads/file3.dat 200000 bytes
+srv/app/data/uploads/file2.dat 200000 bytes
+
+===== WEB HEALTH FILE =====
+OK

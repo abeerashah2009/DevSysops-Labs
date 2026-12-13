@@ -1,0 +1,97 @@
+===== TASK 2.2: CLI TESTS =====
+2026-12-13T06:30:39+00:00
+
+1. Version:
+maint.sh 1.0.0
+exit=0
+
+2. Help:
+Usage: maint.sh [-c CONFIG] [-n] [-v] [-h] [-V] ACTION
+
+Actions:
+
+3. No action:
+2026-12-13 06:30:40 [ERROR] exactly one ACTION is required (got 0)
+Usage: maint.sh [-c CONFIG] [-n] [-v] [-h] [-V] ACTION
+
+Actions:
+  rotate   summarise, compress and prune application logs
+  backup   create a verified tar.gz backup of the configured sources
+  health   check services, HTTP endpoint, disk usage and journal
+  all      rotate, backup, then health
+
+Options:
+  -c FILE  configuration file (default: /home/ubuntu/DevSysops-Labs/Lab_2_Building_a_Robust_Server_Maintenance_Script_in_Bash/etc/maint.conf)
+  -n       dry run: report what would change, change nothing
+  -v       verbose (debug) output
+  -V       print version and exit
+  -h       show this help and exit
+
+Exit codes: 0 ok, 1 error, 2 usage, 3 config, 4 locked, 5 dependency, 10 health check failed
+exit=2
+
+4. Unknown option:
+2026-12-13 06:30:40 [ERROR] unknown option: -x
+Usage: maint.sh [-c CONFIG] [-n] [-v] [-h] [-V] ACTION
+
+Actions:
+  rotate   summarise, compress and prune application logs
+  backup   create a verified tar.gz backup of the configured sources
+  health   check services, HTTP endpoint, disk usage and journal
+  all      rotate, backup, then health
+
+Options:
+  -c FILE  configuration file (default: /home/ubuntu/DevSysops-Labs/Lab_2_Building_a_Robust_Server_Maintenance_Script_in_Bash/etc/maint.conf)
+  -n       dry run: report what would change, change nothing
+  -v       verbose (debug) output
+  -V       print version and exit
+  -h       show this help and exit
+
+Exit codes: 0 ok, 1 error, 2 usage, 3 config, 4 locked, 5 dependency, 10 health check failed
+exit=2
+
+5. Missing config argument:
+2026-12-13 06:30:40 [ERROR] option -c requires an argument
+Usage: maint.sh [-c CONFIG] [-n] [-v] [-h] [-V] ACTION
+
+Actions:
+  rotate   summarise, compress and prune application logs
+  backup   create a verified tar.gz backup of the configured sources
+  health   check services, HTTP endpoint, disk usage and journal
+  all      rotate, backup, then health
+
+Options:
+  -c FILE  configuration file (default: /home/ubuntu/DevSysops-Labs/Lab_2_Building_a_Robust_Server_Maintenance_Script_in_Bash/etc/maint.conf)
+  -n       dry run: report what would change, change nothing
+  -v       verbose (debug) output
+  -V       print version and exit
+  -h       show this help and exit
+
+Exit codes: 0 ok, 1 error, 2 usage, 3 config, 4 locked, 5 dependency, 10 health check failed
+exit=2
+
+6. Unknown action:
+2026-12-13 06:30:40 [INFO ] maint.sh 1.0.0 action=reboot dry_run=0 config=/home/ubuntu/DevSysops-Labs/Lab_2_Building_a_Robust_Server_Maintenance_Script_in_Bash/etc/maint.conf
+2026-12-13 06:30:40 [ERROR] unknown action: reboot
+Usage: maint.sh [-c CONFIG] [-n] [-v] [-h] [-V] ACTION
+
+Actions:
+  rotate   summarise, compress and prune application logs
+  backup   create a verified tar.gz backup of the configured sources
+  health   check services, HTTP endpoint, disk usage and journal
+  all      rotate, backup, then health
+
+Options:
+  -c FILE  configuration file (default: /home/ubuntu/DevSysops-Labs/Lab_2_Building_a_Robust_Server_Maintenance_Script_in_Bash/etc/maint.conf)
+  -n       dry run: report what would change, change nothing
+  -v       verbose (debug) output
+  -V       print version and exit
+  -h       show this help and exit
+
+Exit codes: 0 ok, 1 error, 2 usage, 3 config, 4 locked, 5 dependency, 10 health check failed
+exit=2
+
+7. Not-yet-implemented action:
+2026-12-13 06:30:40 [INFO ] maint.sh 1.0.0 action=rotate dry_run=0 config=/home/ubuntu/DevSysops-Labs/Lab_2_Building_a_Robust_Server_Maintenance_Script_in_Bash/etc/maint.conf
+2026-12-13 06:30:40 [ERROR] action 'rotate' is not implemented yet
+exit=1

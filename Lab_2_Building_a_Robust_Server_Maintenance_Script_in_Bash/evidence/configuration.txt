@@ -1,0 +1,25 @@
+Configuration: etc/maint.conf
+Date: 2026-12-13T06:14:48+00:00
+# Server Maintenance Configuration
+# Paths are relative to the lab project root.
+
+LOG_DIR="srv/app/logs"
+DATA_DIR="srv/app/data"
+WWW_DIR="srv/www"
+
+BACKUP_DIR="var/backups"
+LOG_FILE="var/log/maint.log"
+LOCK_FILE="var/run/maint.lock"
+
+# Log rotation and retention
+COMPRESS_MIN_BYTES=1048576
+RETENTION_DAYS=7
+
+# Backup retention
+BACKUP_KEEP=5
+
+# Health checks
+HEALTH_URL="http://127.0.0.1:8080/health.txt"
+HEALTH_SERVICES="cron"
+DISK_WARN_PERCENT=85
+JOURNAL_SINCE="24 hours ago"
