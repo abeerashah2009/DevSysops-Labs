@@ -1,0 +1,20 @@
+{
+  "benchmark": "CIS Kubernetes Benchmark v2.0",
+  "before": {
+    "total_pass": 63,
+    "total_fail": 12,
+    "total_warn": 56,
+    "total_info": 0
+  },
+  "after": {
+    "total_pass": 66,
+    "total_fail": 9,
+    "total_warn": 56,
+    "total_info": 0
+  },
+  "pass_improvement": 3,
+  "fail_reduction": 3,
+  "remaining_failures": 9,
+  "remaining_warnings": 56,
+  "remediation": "Disabled profiling on kube-apiserver, kube-controller-manager and kube-scheduler."
+}

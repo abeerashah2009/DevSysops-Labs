@@ -1,0 +1,1 @@
+Exception: net.core.bpf_jit_harden=2 could not be applied because the hosting environment denied permission. Other configured kernel settings were verified successfully.
