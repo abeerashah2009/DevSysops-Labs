@@ -1,0 +1,10 @@
+=== PKI CERTIFICATE VALIDATION ===
+Sat Dec 19 07:36:00 UTC 2026
+subject=CN = app.northwind.lab
+issuer=O = Northwind Health Issuing CA, CN = Northwind Health Issuing CA Intermediate CA
+notBefore=Dec 19 07:34:16 2026 GMT
+notAfter=Dec 20 07:35:16 2026 GMT
+X509v3 Subject Alternative Name:
+    DNS:app.northwind.lab
+certs/issued/app.crt: OK
+PRIVATE KEY MATCH

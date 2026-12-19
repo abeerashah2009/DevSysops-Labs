@@ -1,0 +1,31 @@
+# Private keys and certificates' private material
+*.key
+*.key.enc
+**/secrets/
+**/*password*
+**/credentials*
+
+# Old PKI setup and private CA material
+certs/step/
+pki/root/
+pki/step/secrets/
+
+# Environment and runtime secrets
+.env
+.env.*
+*.pem
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs and temporary files
+*.log
+*.tmp
+pki/step/
+pki/*pass*
+pki/*.pid
+reports/scap-security-guide-0.1.76/
+reports/scap-security-guide-0.1.76.zip

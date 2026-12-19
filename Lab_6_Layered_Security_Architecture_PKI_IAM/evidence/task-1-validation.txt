@@ -1,0 +1,8 @@
+TASK 1 - PYTM VALIDATION
+DFD flows: 6
+Boundaries: 4
+Baseline findings: 210
+Hardened findings: 187
+Residual risks: 2
+DFD SVG: PASS
+Hardened model reduces findings: PASS

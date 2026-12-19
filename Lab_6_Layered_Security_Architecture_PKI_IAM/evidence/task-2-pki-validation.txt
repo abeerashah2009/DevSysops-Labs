@@ -1,0 +1,35 @@
+TASK 2 - TWO-TIER PKI VALIDATION
+================================
+
+1. Root CA: PASS
+   - EC P-256
+   - Encrypted private key
+   - 10-year validity
+   - CA:TRUE, pathlen:1
+
+2. Root Key Ceremony: PASS
+   - Root key decrypted in /dev/shm
+   - Temporary decrypted key shredded
+   - Online CA stores only intermediate_ca_key
+
+3. Issuing CA: PASS
+   - step-ca health check: OK
+   - HTTPS port: 9000
+
+4. Certificate Lifetime Policy: PASS
+   - Maximum TLS duration: 24h
+   - 30-day request rejected
+   - Final certificate issued within 24-hour limit
+
+5. Certificate Chain: PASS
+   - Root to intermediate: OK
+   - Application certificate chain: OK
+   - Chain contains 2 certificates
+   - Intermediate CA: pathlen:0
+
+6. WAF Key: PASS
+   - Owner: UID 101, GID 101
+   - Permissions: 600
+   - Public key matches application certificate
+
+FINAL RESULT: PASS

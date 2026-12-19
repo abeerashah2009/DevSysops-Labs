@@ -1,0 +1,41 @@
+TASK 5 - KEYCLOAK IDENTITY PROVIDER
+Sat Dec 19 08:15:07 UTC 2026
+
+=== REALM SECURITY ===
+{
+  "realm" : "northwind",
+  "accessTokenLifespan" : 300,
+  "bruteForceProtected" : true,
+  "failureFactor" : 5,
+  "passwordPolicy" : "length(12) and digits(1) and upperCase(1) and specialChars(1) and notUsername"
+}
+=== TOKEN ROLES ===
+{
+  "preferred_username": "alice",
+  "roles": [
+    "clinician",
+    "default-roles-northwind",
+    "offline_access",
+    "uma_authorization"
+  ],
+  "ttl": 300
+}
+{
+  "preferred_username": "bob",
+  "roles": [
+    "default-roles-northwind",
+    "offline_access",
+    "auditor",
+    "uma_authorization"
+  ],
+  "ttl": 300
+}
+
+=== BRUTE FORCE TEST ===
+Bob account locked: disabled=true
+Observed numFailures: 2
+Bob successfully unlocked and token refreshed.
+
+=== ACCESS REVIEW ===
+clinician: alice
+auditor: bob

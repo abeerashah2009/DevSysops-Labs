@@ -1,0 +1,30 @@
+TASK 4 - HOST-LEVEL NFTABLES SEGMENTATION
+Sat Dec 19 08:08:09 UTC 2026
+
+=== APPLIED NFTABLES POLICY ===
+table inet nw_host {
+	chain input {
+		type filter hook input priority filter - 5; policy accept;
+		ct state established,related accept
+		iifname "lo" accept
+		ip saddr 172.30.10.0/24 counter packets 4 bytes 176 drop
+		tcp dport 9000 ip saddr 172.30.20.0/24 accept
+		tcp dport 9000 counter packets 0 bytes 0 drop
+	}
+}
+
+=== EDGE TEST ===
+Ports 22 and 9000: FILTERED
+
+=== APP ACCESS ===
+{"status":"ok"}
+
+=== LOOPBACK ACCESS ===
+{"status":"ok"}
+
+=== DROP COUNTERS ===
+		ip saddr 172.30.10.0/24 counter packets 4 bytes 176 drop
+		tcp dport 9000 counter packets 0 bytes 0 drop
+
+=== WAF HEALTH ===
+HTTP 200

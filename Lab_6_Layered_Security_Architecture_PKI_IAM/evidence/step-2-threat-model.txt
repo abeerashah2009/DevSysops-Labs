@@ -1,0 +1,6 @@
+=== THREAT MODEL VALIDATION ===
+Python syntax: PASS
+STRIDE threats: 8
+Diagram:
+reports/northwind-threat-model.png: PNG image data, 828 x 1139, 8-bit/color RGBA, non-interlaced
+Model source: model/northwind_tm.py

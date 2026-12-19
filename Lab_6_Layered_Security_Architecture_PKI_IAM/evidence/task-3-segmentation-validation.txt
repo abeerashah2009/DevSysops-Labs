@@ -1,0 +1,38 @@
+TASK 3 - THREE ZONE PLATFORM VALIDATION
+======================================
+
+API:
+- PyJWT JWKS validation implemented
+- /records requires clinician role
+- /audit requires auditor role
+- API health: OK
+- Database reachable from API: true
+
+Containers:
+- nw-api: running
+- nw-db: running
+- nw-keycloak: running and ready
+- nw-waf: healthy
+
+Networks:
+- edge: 172.30.10.0/24
+- app: 172.30.20.0/24
+- data: 172.30.30.0/24
+- data internal: true
+
+Segmentation:
+- Edge reaches WAF ports 8080 and 8443
+- Edge cannot resolve API or DB
+- App reaches API port 8000
+- App cannot resolve DB
+- Data zone internet egress blocked
+- API can reach DB
+
+WAF:
+- Host port: 9443 (8443 occupied by AWS DCV)
+- Container HTTPS port: 8443
+- Image digest recorded in reports/waf-digest.txt
+
+Scanner image: nw-scanner:1.0
+
+FINAL RESULT: PASS

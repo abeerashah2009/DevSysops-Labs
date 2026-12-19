@@ -1,0 +1,13 @@
+C01|Governance & Risk|Threat model with residual-risk register|test -s $NW/model/dfd.svg && test -s $NW/reports/residual-risk.md
+C02|Modeling|Hardened model reduces threat findings|[ $(tail -1 $NW/reports/threats-hardened.tsv|cut -f2) -lt $(tail -1 $NW/reports/threats-baseline.tsv|cut -f2) ]
+C03|Infrastructure|Root CA key encrypted at rest, not held by issuing CA|head -1 $PKI/root/root_ca.key.enc | grep -q ENCRYPTED && ! ls $STEPPATH/secrets | grep -q root
+C04|Infrastructure|Leaf certificate chains to offline root|openssl verify -CAfile $ROOT_CRT -untrusted $NW/certs/app.crt $NW/certs/app.crt
+C05|Infrastructure|Data zone has no egress|[ "$(docker network inspect nw_data --format '{{.Internal}}')" = true ]
+C06|Infrastructure|Edge zone cannot reach host CA|! docker run --rm --network nw_edge nw-scanner:1.0 nmap -Pn -p 9000 172.30.10.1 | grep -q '9000/tcp open'
+C07|IAM|Brute-force protection enabled|$KC get realms/northwind --fields bruteForceProtected | grep -q true
+C08|IAM|Password policy min length 12|$KC get realms/northwind --fields passwordPolicy | grep -q 'length(12)'
+C09|AppSec|WAF blocks SQL injection|[ "$(curl --noproxy '*' -sS --cacert $ROOT_CRT --resolve app.northwind.lab:9443:127.0.0.1 -o /dev/null -w '%{http_code}' "$APP_URL/records?id=1%27%20OR%20%271%27%3D%271")" = 403 ]
+C10|AppSec|API rejects unauthenticated access|[ "$(curl --noproxy '*' -sS --cacert $ROOT_CRT --resolve app.northwind.lab:9443:127.0.0.1 -o /dev/null -w '%{http_code}' "$APP_URL/records")" = 401 ]
+C11|AppSec|Images run non-root (IaC gate)|trivy config --quiet --severity HIGH,CRITICAL --exit-code 1 "$NW/api" >/dev/null
+C12|SecOps|OpenSCAP send_redirects rule passes|sudo oscap xccdf eval --profile xccdf_org.ssgproject.content_profile_cis_level1_server --rule xccdf_org.ssgproject.content_rule_sysctl_net_ipv4_conf_all_send_redirects "$NW/reports/scap-security-guide-0.1.76/ssg-ubuntu2404-ds.xml" 2>/dev/null | grep -q 'Result.*pass'
+C13|SecOps|Keycloak admin port bound to loopback only|[ "$(docker port nw-keycloak 8080/tcp)" = "127.0.0.1:8080" ]

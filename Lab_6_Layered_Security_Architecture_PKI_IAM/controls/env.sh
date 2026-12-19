@@ -1,0 +1,8 @@
+export NW="$HOME/DevSysops-Labs/Lab_6_Layered_Security_Architecture_PKI_IAM"
+export PKI="$NW/pki"
+export STEPPATH="$PKI/step"
+export ROOT_CRT="$PKI/root/root_ca.crt"
+export KC="docker exec nw-keycloak /opt/keycloak/bin/kcadm.sh"
+export KC_URL="http://127.0.0.1:8080"
+export APP_URL="https://app.northwind.lab:9443"
+export CURL_APP="curl --noproxy '*' -sS --cacert $ROOT_CRT --resolve app.northwind.lab:9443:127.0.0.1"
