@@ -1,0 +1,84 @@
+TASK 6 - AUTHENTICATION AND RBAC
+Sat Dec 19 12:32:30 UTC 2026
+===== CSR =====
+NAME   AGE    SIGNERNAME                            REQUESTOR          REQUESTEDDURATION   CONDITION
+dana   2m2s   kubernetes.io/kube-apiserver-client   kubernetes-admin   24h                 Approved,Issued
+subject=O = tracker-devs, CN = dana
+issuer=CN = kubernetes
+notBefore=Dec 19 12:25:28 2026 GMT
+notAfter=Dec 20 12:25:28 2026 GMT
+===== DANA IDENTITY =====
+error: stat ~/cka-lab/rbac/dana.kubeconfig: no such file or directory
+===== DEVELOPER ROLE =====
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"Role","metadata":{"annotations":{},"name":"tracker-developer","namespace":"tracker"},"rules":[{"apiGroups":[""],"resources":["pods","pods/log","services","configmaps"],"verbs":["get","list","watch"]},{"apiGroups":["apps"],"resources":["deployments","replicasets"],"verbs":["get","list","watch"]},{"apiGroups":["apps"],"resources":["deployments/scale"],"verbs":["get","update","patch"]}]}
+  creationTimestamp: "2026-12-19T12:30:30Z"
+  name: tracker-developer
+  namespace: tracker
+  resourceVersion: "4383"
+  uid: 7d65c87a-0872-459d-80f0-eef5741d90b3
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  - pods/log
+  - services
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - replicasets
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - deployments/scale
+  verbs:
+  - get
+  - update
+  - patch
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"RoleBinding","metadata":{"annotations":{},"name":"tracker-developers","namespace":"tracker"},"roleRef":{"apiGroup":"rbac.authorization.k8s.io","kind":"Role","name":"tracker-developer"},"subjects":[{"apiGroup":"rbac.authorization.k8s.io","kind":"Group","name":"tracker-devs"}]}
+  creationTimestamp: "2026-12-19T12:30:30Z"
+  name: tracker-developers
+  namespace: tracker
+  resourceVersion: "4384"
+  uid: 94a1fe44-e803-4102-853c-e1474745193d
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: tracker-developer
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: tracker-devs
+===== DANA PERMISSIONS =====
+yes
+yes
+no
+no
+no
+===== BOT PERMISSIONS =====
+Warning: resource 'nodes' is not namespace scoped
+
+yes
+yes
+no
+no

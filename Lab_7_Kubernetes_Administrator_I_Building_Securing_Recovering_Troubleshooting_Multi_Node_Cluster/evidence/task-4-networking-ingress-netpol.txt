@@ -1,0 +1,59 @@
+=== STEP 4.1: API SERVICE & ENDPOINTSLICES ===
+NAME       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+api        ClusterIP   10.109.122.46   <none>        80/TCP    33s
+frontend   ClusterIP   10.97.127.202   <none>        80/TCP    7m48s
+NAME        ADDRESSTYPE   PORTS   ENDPOINTS                     AGE
+api-nlz5w   IPv4          5678    10.244.220.14,10.244.220.13   33s
+=== STEP 4.2: CLUSTER DNS ===
+search default.svc.cluster.local svc.cluster.local cluster.local ec2.internal
+nameserver 10.96.0.10
+options ndots:5
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	api.tracker.svc.cluster.local
+Address: 10.109.122.46
+
+
+pod "dns-test" deleted from default namespace
+=== STEP 4.3: INGRESS ROUTING ===
+NAME                                       READY   STATUS    RESTARTS   AGE   IP              NODE         NOMINATED NODE   READINESS GATES
+ingress-nginx-controller-56dc4b4c6-bvbsr   1/1     Running   0          31s   10.244.220.17   cka-worker   <none>           <none>
+ingress.networking.k8s.io/tracker created
+
+000
+=== STEP 4.4: OPEN TRAFFIC BEFORE NETWORKPOLICY ===
+tracker-api v1: shipments OK
+REACHABLE
+pod "np-test" deleted from default namespace
+=== STEP 4.5 & 4.6: APPLY NETWORKPOLICIES & TEST ISOLATION ===
+networkpolicy.networking.k8s.io/default-deny-ingress created
+networkpolicy.networking.k8s.io/allow-from-ingress-nginx created
+networkpolicy.networking.k8s.io/allow-frontend-to-api created
+NAME                       POD-SELECTOR            AGE
+allow-from-ingress-nginx   app in (api,frontend)   0s
+allow-frontend-to-api      app=api                 0s
+default-deny-ingress       <none>                  0s
+BLOCKED
+pod "np-test" deleted from default namespace
+tracker-api v1: shipments OK
+
+
+=== TASK 4 VERIFICATION ===
+tracker.local
+000
+3
+BLOCKED
+=== INGRESS CONTROLLER ON CONTROL-PLANE ===
+NAME                                        READY   STATUS    RESTARTS   AGE   IP             NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx-controller-74bf47d7f6-9qjjs   1/1     Running   0          24s   10.244.1.130   cka-control-plane   <none>           <none>
+=== INGRESS END-TO-END CHECKS ===
+<h1>Tracker frontend</h1>
+tracker-api v1: shipments OK
+
+unknown.local -> 404
+=== TASK 4 FINAL VERIFICATION ===
+tracker.local
+200
+3
+pod "np-verify" deleted from default namespace

@@ -1,0 +1,17 @@
+=== STEP 3.1: HELM METRICS-SERVER ===
+NAME          	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART                	APP VERSION
+metrics-server	kube-system	1       	2026-12-19 12:14:50.696285507 +0000 UTC	deployed	metrics-server-3.12.1	0.7.1
+NAME                CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+cka-control-plane   196m         9%       863Mi           22%
+cka-worker          233m         11%      496Mi           12%
+cka-worker2         120m         6%       733Mi           19%
+NAME                       CPU(cores)   MEMORY(bytes)
+frontend-c48bbf7d9-5tlgv   1m           2Mi
+frontend-c48bbf7d9-72g29   1m           2Mi
+frontend-c48bbf7d9-p5wmz   1m           2Mi
+=== STEP 3.2: NODE LABELS & TAINTS ===
+NAME                STATUS   ROLES           AGE     VERSION   DISKTYPE   ZONE
+cka-control-plane   Ready    control-plane   9m33s   v1.35.8
+cka-worker          Ready    <none>          9m21s   v1.35.8   ssd        zone-a
+cka-worker2         Ready    <none>          9m21s   v1.35.8   hdd        zone-b
+Taints:             dedicated=batch:NoSchedule

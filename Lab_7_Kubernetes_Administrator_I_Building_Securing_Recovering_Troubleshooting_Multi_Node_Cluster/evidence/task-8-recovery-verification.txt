@@ -1,0 +1,26 @@
+TASK 8 - INCIDENT RECOVERY FINAL VERIFICATION
+Sat Dec 19 12:54:11 UTC 2026
+
+NAME                STATUS   ROLES           AGE   VERSION
+cka-control-plane   Ready    control-plane   48m   v1.35.8
+cka-worker          Ready    <none>          48m   v1.35.8
+cka-worker2         Ready    <none>          48m   v1.35.8
+calico-kube-controllers-7746f9797c-cpdhz    1/1     Running   0          38m
+calico-node-9mkq4                           1/1     Running   0          45m
+calico-node-grsdx                           1/1     Running   0          45m
+calico-node-mv2dq                           1/1     Running   0          45m
+coredns-7d764666f9-slhkp                    1/1     Running   0          9m53s
+coredns-7d764666f9-w49gc                    1/1     Running   0          9m53s
+kube-scheduler-cka-control-plane            1/1     Running   0          9m40s
+{"app":"api"}
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME   ENDPOINTS                               AGE
+api    10.244.220.34:5678,10.244.220.37:5678   34m
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    2/2     2            2           34m
+    - --authentication-kubeconfig=/etc/kubernetes/scheduler.conf
+    - --authorization-kubeconfig=/etc/kubernetes/scheduler.conf
+    - --kubeconfig=/etc/kubernetes/scheduler.conf
+    - mountPath: /etc/kubernetes/scheduler.conf
+      path: /etc/kubernetes/scheduler.conf
+    clientCAFile: /etc/kubernetes/pki/ca.crt

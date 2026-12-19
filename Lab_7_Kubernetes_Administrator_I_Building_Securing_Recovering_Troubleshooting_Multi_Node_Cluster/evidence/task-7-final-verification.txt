@@ -1,0 +1,23 @@
+TASK 7 - ETCD BACKUP AND RESTORE FINAL VERIFICATION
+Sat Dec 19 12:53:29 UTC 2026
+
+91:      path: /var/lib/etcd-restored
+https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 19.509537ms
+NAME                STATUS   ROLES           AGE   VERSION
+cka-control-plane   Ready    control-plane   47m   v1.35.8
+cka-worker          Ready    <none>          47m   v1.35.8
+cka-worker2         Ready    <none>          47m   v1.35.8
+calico-kube-controllers-7746f9797c-cpdhz    1/1     Running   0          37m
+calico-node-9mkq4                           1/1     Running   0          45m
+calico-node-grsdx                           1/1     Running   0          45m
+calico-node-mv2dq                           1/1     Running   0          45m
+coredns-7d764666f9-slhkp                    1/1     Running   0          9m12s
+coredns-7d764666f9-w49gc                    1/1     Running   0          9m12s
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+api        2/2     2            2           33m
+frontend   3/3     3            3           41m
+NAME             STATUS     COMPLETIONS   DURATION   AGE
+nightly-report   Complete   1/1           9s         38m
+NAME    STATUS   AGE
+batch   Active   38m
+Error from server (NotFound): configmaps "post-backup" not found

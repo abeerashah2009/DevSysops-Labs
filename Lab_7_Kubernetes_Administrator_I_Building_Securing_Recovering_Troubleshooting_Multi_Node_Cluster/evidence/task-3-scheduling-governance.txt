@@ -1,0 +1,60 @@
+=== STEP 3.3: RESOURCEQUOTA ===
+Name:            batch-quota
+Namespace:       batch
+Resource         Used  Hard
+--------         ----  ----
+limits.cpu       0     1
+limits.memory    0     512Mi
+pods             0     5
+requests.cpu     0     500m
+requests.memory  0     256Mi
+=== STEP 3.4: TAINT SCHEDULING FAILURE ===
+pod/no-toleration created
+NAME            READY   STATUS    RESTARTS   AGE
+no-toleration   0/1     Pending   0          0s
+  Warning  FailedScheduling  0s    default-scheduler  0/3 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 2 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+pod "no-toleration" deleted from batch namespace
+=== STEP 3.5: AFFINITY & TOLERATION JOB ===
+job.batch/nightly-report created
+job.batch/nightly-report condition met
+NAME                   READY   STATUS      RESTARTS   AGE   IP             NODE          NOMINATED NODE   READINESS GATES
+nightly-report-7pzff   0/1     Completed   0          9s    10.244.245.7   cka-worker2   <none>           <none>
+report generated on nightly-report-7pzff at Sat Dec 19 12:15:23 UTC 2026
+{"limits":{"cpu":"200m","memory":"128Mi"},"requests":{"cpu":"100m","memory":"64Mi"}}
+=== STEP 3.6: QUOTA ENFORCEMENT (HOG POD) ===
+Error from server (Forbidden): error when creating "STDIN": pods "hog" is forbidden: exceeded quota: batch-quota, requested: requests.cpu=1, used: requests.cpu=0, limited: requests.cpu=500m
+=== STEP 3.7: PDB & NODE DRAIN/UNCORDON ===
+poddisruptionbudget.policy/frontend-pdb created
+NAME           MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+frontend-pdb   2               N/A               1                     0s
+node/cka-worker2 cordoned
+evicting pod tracker/frontend-c48bbf7d9-5tlgv
+evicting pod kube-system/coredns-7d764666f9-schwz
+evicting pod batch/nightly-report-7pzff
+evicting pod kube-system/calico-kube-controllers-7746f9797c-929pf
+evicting pod kube-system/coredns-7d764666f9-xbfwb
+evicting pod local-path-storage/local-path-provisioner-67b778fdf6-75wtt
+pod/nightly-report-7pzff evicted
+pod/calico-kube-controllers-7746f9797c-929pf evicted
+pod/frontend-c48bbf7d9-5tlgv evicted
+pod/local-path-provisioner-67b778fdf6-75wtt evicted
+pod/coredns-7d764666f9-schwz evicted
+pod/coredns-7d764666f9-xbfwb evicted
+node/cka-worker2 drained
+NAME                STATUS                     ROLES           AGE     VERSION
+cka-control-plane   Ready                      control-plane   9m57s   v1.35.8
+cka-worker          Ready                      <none>          9m45s   v1.35.8
+cka-worker2         Ready,SchedulingDisabled   <none>          9m45s   v1.35.8
+NAME                       READY   STATUS    RESTARTS   AGE    IP              NODE         NOMINATED NODE   READINESS GATES
+frontend-c48bbf7d9-72g29   1/1     Running   0          3m1s   10.244.220.5    cka-worker   <none>           <none>
+frontend-c48bbf7d9-d76jf   1/1     Running   0          11s    10.244.220.10   cka-worker   <none>           <none>
+frontend-c48bbf7d9-p5wmz   1/1     Running   0          3m9s   10.244.220.4    cka-worker   <none>           <none>
+node/cka-worker2 uncordoned
+NAME          STATUS   ROLES    AGE     VERSION
+cka-worker2   Ready    <none>   9m46s   v1.35.8
+=== TASK 3 VERIFICATION ===
+STATUS: deployed
+3
+NoSchedule unschedulable=
+1
+2

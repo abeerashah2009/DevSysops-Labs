@@ -1,0 +1,59 @@
+=== STEP 2.4: CONFIG & SECRET INJECTION ===
+NAME                        READY   STATUS    RESTARTS   AGE   IP             NODE          NOMINATED NODE   READINESS GATES
+frontend-576bd66f94-4z7zf   1/1     Running   0          9s    10.244.220.2   cka-worker    <none>           <none>
+frontend-576bd66f94-57lwc   1/1     Running   0          9s    10.244.220.1   cka-worker    <none>           <none>
+frontend-576bd66f94-6wt5x   1/1     Running   0          9s    10.244.245.5   cka-worker2   <none>           <none>
+s3cr3t-dev-token
+s3cr3t-dev-token
+s3cr3t-dev-token
+<!DOCTYPE html>
+<html>
+<head><title>Tracker</title></head>
+<body>
+<h1>Tracker frontend</h1>
+<p>Northwind Logistics shipment tracking portal</p>
+</body>
+</html>
+pod "web-test" deleted from tracker namespace
+=== STEP 2.5: ROLLING UPDATE & ROLLBACK ===
+deployment.apps/frontend annotated
+deployment.apps/frontend image updated
+deployment.apps/frontend annotated
+Waiting for deployment "frontend" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+deployment "frontend" successfully rolled out
+deployment.apps/frontend
+REVISION  CHANGE-CAUSE
+1         initial prod release nginx 1.25
+2         upgrade to nginx 1.26
+
+--- Simulating failed release 1.99-alpine ---
+deployment.apps/frontend image updated
+deployment.apps/frontend annotated
+Waiting for deployment "frontend" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 1 out of 3 new replicas have been updated...
+NAME                        READY   STATUS             RESTARTS   AGE
+frontend-7d68f5c5ff-cz9df   0/1     ImagePullBackOff   0          26s
+frontend-c48bbf7d9-5tlgv    1/1     Running            0          32s
+frontend-c48bbf7d9-72g29    1/1     Running            0          28s
+frontend-c48bbf7d9-p5wmz    1/1     Running            0          36s
+--- Rolling back to nginx 1.26-alpine ---
+deployment.apps/frontend rolled back
+Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+deployment "frontend" successfully rolled out
+deployment.apps/frontend
+REVISION  CHANGE-CAUSE
+1         initial prod release nginx 1.25
+3         bad release 1.99
+4         upgrade to nginx 1.26
+
+=== TASK 2 VERIFICATION ===
+3 nginx:1.26-alpine 0 /healthz
+s3cr3t-dev-token

@@ -1,0 +1,22 @@
+=== STEP 5.4: REDIS STATEFULSET ===
+service/redis created
+statefulset.apps/redis created
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+NAME           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+archive-pvc    Bound    archive-pv                                 1Gi        RWO            local-manual   <unset>                 19s
+data-redis-0   Bound    pvc-7f8d4499-71fa-4d8e-9ef1-59390e70de56   1Gi        RWO            standard       <unset>                 9s
+pvc-7f8d4499-71fa-4d8e-9ef1-59390e70de56   1Gi        RWO            Delete           Bound    tracker/data-redis-0   standard       <unset>                          5s
+=== STEP 5.5: PERSISTENCE ACROSS POD DELETION ===
+OK
+OK
+pod "redis-0" deleted from tracker namespace
+pod/redis-0 condition met
+in-transit
+=== TASK 5 VERIFICATION ===
+NAME           STATUS   SC
+archive-pvc    Bound    local-manual
+data-redis-0   Bound    standard
+Retain
+in-transit
+3

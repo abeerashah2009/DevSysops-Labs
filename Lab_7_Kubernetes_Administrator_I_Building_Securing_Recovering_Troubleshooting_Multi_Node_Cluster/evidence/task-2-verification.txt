@@ -1,0 +1,254 @@
+Sat Dec 19 12:13:47 UTC 2026
+NAME                           READY   STATUS    RESTARTS   AGE   IP             NODE          NOMINATED NODE   READINESS GATES
+pod/frontend-c48bbf7d9-5tlgv   1/1     Running   0          69s   10.244.245.6   cka-worker2   <none>           <none>
+pod/frontend-c48bbf7d9-72g29   1/1     Running   0          65s   10.244.220.5   cka-worker    <none>           <none>
+pod/frontend-c48bbf7d9-p5wmz   1/1     Running   0          73s   10.244.220.4   cka-worker    <none>           <none>
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/frontend   ClusterIP   10.97.127.202   <none>        80/TCP    87s   app=frontend
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES              SELECTOR
+deployment.apps/frontend   3/3     3            3           87s   nginx        nginx:1.26-alpine   app=frontend
+
+NAME                                  DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES              SELECTOR
+replicaset.apps/frontend-576bd66f94   0         0         0       87s   nginx        nginx:1.25-alpine   app=frontend,pod-template-hash=576bd66f94
+replicaset.apps/frontend-7d68f5c5ff   0         0         0       63s   nginx        nginx:1.99-alpine   app=frontend,pod-template-hash=7d68f5c5ff
+replicaset.apps/frontend-c48bbf7d9    3         3         3       73s   nginx        nginx:1.26-alpine   app=frontend,pod-template-hash=c48bbf7d9
+Name:                   frontend
+Namespace:              tracker
+CreationTimestamp:      Sat, 19 Dec 2026 12:12:20 +0000
+Labels:                 app=frontend
+                        app.kubernetes.io/part-of=tracker
+Annotations:            deployment.kubernetes.io/revision: 4
+                        kubernetes.io/change-cause: upgrade to nginx 1.26
+                        tracker.example.com/environment: prod
+Selector:               app=frontend
+Replicas:               3 desired | 3 updated | 3 total | 3 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  0 max unavailable, 1 max surge
+Pod Template:
+  Labels:       app=frontend
+                tier=web
+  Annotations:  tracker.example.com/environment: prod
+  Containers:
+   nginx:
+    Image:      nginx:1.26-alpine
+    Port:       8080/TCP (http)
+    Host Port:  0/TCP (http)
+    Limits:
+      cpu:     200m
+      memory:  128Mi
+    Requests:
+      cpu:      50m
+      memory:   32Mi
+    Liveness:   http-get http://:http/healthz delay=5s timeout=1s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:http/healthz delay=0s timeout=1s period=5s #success=1 #failure=3
+    Environment:
+      API_TOKEN:  <set to the key 'token' in secret 'frontend-api-token'>  Optional: false
+    Mounts:
+      /etc/nginx/conf.d from conf (rw)
+      /etc/tracker/secret from api-token (ro)
+      /usr/share/nginx/html from content (rw)
+  Volumes:
+   content:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      frontend-content
+    Optional:  false
+   conf:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      frontend-content
+    Optional:  false
+   api-token:
+    Type:          Secret (a volume populated by a Secret)
+    SecretName:    frontend-api-token
+    Optional:      false
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  frontend-576bd66f94 (0/0 replicas created), frontend-7d68f5c5ff (0/0 replicas created)
+NewReplicaSet:   frontend-c48bbf7d9 (3/3 replicas created)
+Events:
+  Type    Reason             Age   From                   Message
+  ----    ------             ----  ----                   -------
+  Normal  ScalingReplicaSet  87s   deployment-controller  Scaled up replica set frontend-576bd66f94 from 0 to 3
+  Normal  ScalingReplicaSet  73s   deployment-controller  Scaled up replica set frontend-c48bbf7d9 from 0 to 1
+  Normal  ScalingReplicaSet  69s   deployment-controller  Scaled down replica set frontend-576bd66f94 from 3 to 2
+  Normal  ScalingReplicaSet  69s   deployment-controller  Scaled up replica set frontend-c48bbf7d9 from 1 to 2
+  Normal  ScalingReplicaSet  66s   deployment-controller  Scaled down replica set frontend-576bd66f94 from 2 to 1
+  Normal  ScalingReplicaSet  66s   deployment-controller  Scaled up replica set frontend-c48bbf7d9 from 2 to 3
+  Normal  ScalingReplicaSet  64s   deployment-controller  Scaled down replica set frontend-576bd66f94 from 1 to 0
+  Normal  ScalingReplicaSet  63s   deployment-controller  Scaled up replica set frontend-7d68f5c5ff from 0 to 1
+  Normal  ScalingReplicaSet  37s   deployment-controller  Scaled down replica set frontend-7d68f5c5ff from 1 to 0
+deployment.apps/frontend
+REVISION  CHANGE-CAUSE
+1         initial prod release nginx 1.25
+3         bad release 1.99
+4         upgrade to nginx 1.26
+
+NAME               DATA   AGE
+frontend-content   2      87s
+NAME                 TYPE     DATA   AGE
+frontend-api-token   Opaque   1      87s
+apiVersion: v1
+kind: Namespace
+metadata:
+  annotations:
+    tracker.example.com/environment: prod
+  labels:
+    app.kubernetes.io/part-of: tracker
+  name: tracker
+---
+apiVersion: v1
+data:
+  default.conf: |
+    server {
+        listen 8080;
+        server_name _;
+        location / {
+            root  /usr/share/nginx/html;
+            index index.html;
+        }
+        location /healthz {
+            access_log off;
+            default_type text/plain;
+            return 200 "ok\n";
+        }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head><title>Tracker</title></head>
+    <body>
+    <h1>Tracker frontend</h1>
+    <p>Northwind Logistics shipment tracking portal</p>
+    </body>
+    </html>
+kind: ConfigMap
+metadata:
+  annotations:
+    tracker.example.com/environment: prod
+  labels:
+    app.kubernetes.io/part-of: tracker
+  name: frontend-content
+  namespace: tracker
+---
+apiVersion: v1
+data:
+  token: czNjcjN0LWRldi10b2tlbg==
+kind: Secret
+metadata:
+  annotations:
+    tracker.example.com/environment: prod
+  labels:
+    app.kubernetes.io/part-of: tracker
+  name: frontend-api-token
+  namespace: tracker
+type: Opaque
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    tracker.example.com/environment: prod
+  labels:
+    app: frontend
+    app.kubernetes.io/part-of: tracker
+  name: frontend
+  namespace: tracker
+spec:
+  ports:
+  - name: http
+    port: 80
+    targetPort: http
+  selector:
+    app: frontend
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    tracker.example.com/environment: prod
+  labels:
+    app: frontend
+    app.kubernetes.io/part-of: tracker
+  name: frontend
+  namespace: tracker
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: frontend
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        tracker.example.com/environment: prod
+      labels:
+        app: frontend
+        tier: web
+    spec:
+      containers:
+      - env:
+        - name: API_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: token
+              name: frontend-api-token
+        image: nginx:1.25-alpine
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        name: nginx
+        ports:
+        - containerPort: 8080
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 5
+        resources:
+          limits:
+            cpu: 200m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 32Mi
+        volumeMounts:
+        - mountPath: /usr/share/nginx/html
+          name: content
+        - mountPath: /etc/nginx/conf.d
+          name: conf
+        - mountPath: /etc/tracker/secret
+          name: api-token
+          readOnly: true
+      volumes:
+      - configMap:
+          items:
+          - key: index.html
+            path: index.html
+          name: frontend-content
+        name: content
+      - configMap:
+          items:
+          - key: default.conf
+            path: default.conf
+          name: frontend-content
+        name: conf
+      - name: api-token
+        secret:
+          secretName: frontend-api-token

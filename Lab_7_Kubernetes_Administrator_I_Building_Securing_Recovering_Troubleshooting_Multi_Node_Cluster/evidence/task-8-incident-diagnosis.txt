@@ -1,0 +1,17 @@
+=== STEP 8.1 & 8.2: INCIDENT SYMPTOMS ===
+NAME                STATUS     ROLES           AGE   VERSION
+cka-control-plane   Ready      control-plane   38m   v1.35.8
+cka-worker          Ready      <none>          38m   v1.35.8
+cka-worker2         NotReady   <none>          38m   v1.35.8
+Ingress /api HTTP code: 503
+pod/sched-test created
+NAME         READY   STATUS    RESTARTS   AGE
+sched-test   0/1     Pending   0          5s
+wget: bad address 'api'
+command terminated with exit code 1
+=== STEP 8.3: DIAGNOSTIC LOGS & ROOT CAUSES ===
+Dec 19 12:44:13 cka-worker2 kubelet[18119]: E1219 12:44:13.349467   18119 run.go:72] "command failed" err="failed to construct kubelet dependencies: unable to load client CA file /etc/kubernetes/pki/ca-bundle.crt: open /etc/kubernetes/pki/ca-bundle.crt: no such file or directory"
+E1219 12:44:06.233101       1 run.go:72] "command failed" err="stat /etc/kubernetes/scheduler.cnf: no such file or directory"
+NAME        ADDRESSTYPE   PORTS     ENDPOINTS   AGE
+api-nlz5w   IPv4          <unset>   <unset>     24m
+{"app":"api-v2"}

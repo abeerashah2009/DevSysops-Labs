@@ -1,0 +1,39 @@
+=== STEP 7.1: ETCD CONFIGURATION ===
+    - --cert-file=/etc/kubernetes/pki/etcd/server.crt
+    - --data-dir=/var/lib/etcd
+    - --key-file=/etc/kubernetes/pki/etcd/server.key
+    - --listen-client-urls=https://127.0.0.1:2379,https://172.18.0.4:2379
+    - --trusted-ca-file=/etc/kubernetes/pki/etcd/ca.crt
+    image: registry.k8s.io/etcd:3.6.6-0
+    image: registry.k8s.io/etcd:3.6.6-0
+    volumeMounts:
+    - mountPath: /var/lib/etcd
+      name: etcd-data
+--
+      path: /var/lib/etcd
+      type: DirectoryOrCreate
+    name: etcd-data
+=== STEP 7.2: INSTALL ETCDCTL/ETCDUTL & CHECK HEALTH ===
+https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 9.612793ms
++------------------+---------+-------------------+-------------------------+-------------------------+------------+
+|        ID        | STATUS  |       NAME        |       PEER ADDRS        |      CLIENT ADDRS       | IS LEARNER |
++------------------+---------+-------------------+-------------------------+-------------------------+------------+
+| 5320353a7d98bdee | started | cka-control-plane | https://172.18.0.4:2380 | https://172.18.0.4:2379 |      false |
++------------------+---------+-------------------+-------------------------+-------------------------+------------+
+=== STEP 7.3: TAKE & VERIFY SNAPSHOT ===
+Snapshot saved at /var/lib/etcd-backup/snapshot.db
+Server version 3.6.0
++----------+----------+------------+------------+---------+
+|   HASH   | REVISION | TOTAL KEYS | TOTAL SIZE | VERSION |
++----------+----------+------------+------------+---------+
+| 8001cc65 |     4685 |        894 |      11 MB |   3.6.0 |
++----------+----------+------------+------------+---------+
+-rw------- 1 ubuntu docker 11M Dec 19 12:33 /home/ubuntu/cka-lab/etcd/snapshot.db
+=== STEP 7.4: SIMULATE DISASTER ===
+configmap/post-backup created
+namespace "batch" deleted
+deployment.apps "api" deleted from tracker namespace
+Error from server (NotFound): namespaces "batch" not found
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+frontend   3/3     3            3           21m
+api HTTP status during disaster: 200

@@ -1,0 +1,93 @@
+TASK 3 - HELM ADD-ONS, SCHEDULING, QUOTAS AND NODE MAINTENANCE
+Sat Dec 19 12:18:41 UTC 2026
+===== METRICS SERVER =====
+NAME: metrics-server
+LAST DEPLOYED: Sat Dec 19 12:14:50 2026
+NAMESPACE: kube-system
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+***********************************************************************
+* Metrics Server                                                      *
+***********************************************************************
+  Chart version: 3.12.1
+  App version:   0.7.1
+  Image tag:     registry.k8s.io/metrics-server/metrics-server:v0.7.1
+***********************************************************************
+NAME                CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+cka-control-plane   167m         8%       809Mi           21%
+cka-worker          117m         5%       580Mi           15%
+cka-worker2         100m         5%       238Mi           6%
+NAME                       CPU(cores)   MEMORY(bytes)
+frontend-c48bbf7d9-72g29   1m           2Mi
+frontend-c48bbf7d9-d76jf   1m           2Mi
+frontend-c48bbf7d9-p5wmz   1m           2Mi
+===== NODE LABELS AND TAINT =====
+NAME                STATUS   ROLES           AGE   VERSION   DISKTYPE   ZONE
+cka-control-plane   Ready    control-plane   12m   v1.35.8
+cka-worker          Ready    <none>          12m   v1.35.8   ssd        zone-a
+cka-worker2         Ready    <none>          12m   v1.35.8   hdd        zone-b
+Taints:             dedicated=batch:NoSchedule
+===== QUOTA AND LIMITRANGE =====
+Name:            batch-quota
+Namespace:       batch
+Resource         Used  Hard
+--------         ----  ----
+limits.cpu       0     1
+limits.memory    0     512Mi
+pods             0     5
+requests.cpu     0     500m
+requests.memory  0     256Mi
+Name:       batch-defaults
+Namespace:  batch
+Type        Resource  Min  Max    Default Request  Default Limit  Max Limit/Request Ratio
+----        --------  ---  ---    ---------------  -------------  -----------------------
+Container   memory    -    512Mi  64Mi             128Mi          -
+Container   cpu       -    1      100m             200m           -
+===== FAILED SCHEDULING EVENT =====
+3m21s       Warning   FailedScheduling   pod/no-toleration          0/3 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 2 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+===== NIGHTLY REPORT JOB =====
+NAME             STATUS     COMPLETIONS   DURATION   AGE
+nightly-report   Complete   1/1           9s         3m20s
+3m20s       Normal    Scheduled          pod/nightly-report-7pzff   Successfully assigned batch/nightly-report-7pzff to cka-worker2
+3m20s       Normal    SuccessfulCreate   job/nightly-report         Created pod: nightly-report-7pzff
+3m20s       Normal    Pulling            pod/nightly-report-7pzff   Pulling image "busybox:1.36"
+3m19s       Normal    Started            pod/nightly-report-7pzff   Container started
+3m19s       Normal    Pulled             pod/nightly-report-7pzff   Successfully pulled image "busybox:1.36" in 602ms (602ms including waiting). Image size: 2217006 bytes.
+3m19s       Normal    Created            pod/nightly-report-7pzff   Container created
+3m11s       Normal    Completed          job/nightly-report         Job completed
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: zone
+                operator: In
+                values: ["zone-b"]
+      tolerations:
+      - key: dedicated
+        operator: Equal
+        value: batch
+        effect: NoSchedule
+      containers:
+      - name: report
+        image: busybox:1.36
+        command: ["sh", "-c", "echo report generated on $(hostname) at $(date -u); sleep 5"]
+===== LIMITRANGE DEFAULTS =====
+{"limits":{"cpu":"200m","memory":"128Mi"},"requests":{"cpu":"100m","memory":"64Mi"}}
+===== QUOTA ENFORCEMENT =====
+hog rejected: exceeded quota requests.cpu=1, limited=500m
+===== PDB AND NODE MAINTENANCE =====
+NAME           MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+frontend-pdb   2               N/A               1                     3m10s
+NAME          STATUS   ROLES    AGE   VERSION
+cka-worker2   Ready    <none>   12m   v1.35.8
+NAME                       READY   STATUS    RESTARTS   AGE     IP              NODE         NOMINATED NODE   READINESS GATES
+frontend-c48bbf7d9-72g29   1/1     Running   0          6m      10.244.220.5    cka-worker   <none>           <none>
+frontend-c48bbf7d9-d76jf   1/1     Running   0          3m10s   10.244.220.10   cka-worker   <none>           <none>
+frontend-c48bbf7d9-p5wmz   1/1     Running   0          6m8s    10.244.220.4    cka-worker   <none>           <none>
+===== FINAL STATUS =====
+NoSchedule unschedulable=
+1
+2

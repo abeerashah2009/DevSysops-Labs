@@ -1,0 +1,20 @@
+=== STEP 5.1: STORAGE CLASSES ===
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  21m
+=== STEP 5.2: STATIC PV & PVC (WAITFORFIRSTCONSUMER) ===
+storageclass.storage.k8s.io/local-manual created
+persistentvolume/archive-pv created
+persistentvolumeclaim/archive-pvc created
+NAME         CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+archive-pv   1Gi        RWO            Retain           Available           local-manual   <unset>                          1s
+NAME          STATUS    VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+archive-pvc   Pending                                      local-manual   <unset>                 0s
+  Normal  WaitForFirstConsumer  0s    persistentvolume-controller  waiting for first consumer to be created before binding
+=== STEP 5.3: ARCHIVER POD BINDING & LOGS ===
+pod/archiver created
+pod/archiver condition met
+NAME       READY   STATUS    RESTARTS   AGE   IP              NODE         NOMINATED NODE   READINESS GATES
+archiver   1/1     Running   0          7s    10.244.220.26   cka-worker   <none>           <none>
+NAME          STATUS   VOLUME       CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+archive-pvc   Bound    archive-pv   1Gi        RWO            local-manual   <unset>                 7s
+Sat Dec 19 12:27:48 UTC 2026 shipment-archive-entry

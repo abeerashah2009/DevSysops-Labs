@@ -1,0 +1,24 @@
+=== STEP 6.1 & 6.2: CSR & DANA AUTHENTICATION ===
+NAME   AGE   SIGNERNAME                            REQUESTOR          REQUESTEDDURATION   CONDITION
+dana   1s    kubernetes.io/kube-apiserver-client   kubernetes-admin   24h                 Approved,Issued
+subject=O = tracker-devs, CN = dana
+issuer=CN = kubernetes
+ATTRIBUTE                                           VALUE
+Username                                            dana
+Groups                                              [tracker-devs system:authenticated]
+Extra: authentication.kubernetes.io/credential-id   [X509SHA256=98936a6cad317763e74c64e8ef324f18b212968f1cd5c6e64f6d00d9204f0344]
+Error from server (Forbidden): pods is forbidden: User "dana" cannot list resource "pods" in API group "" in the namespace "tracker"
+=== STEP 6.3 & 6.4: DEVELOPER RBAC & AUTHORIZATION TESTS ===
+role.rbac.authorization.k8s.io/tracker-developer created
+rolebinding.rbac.authorization.k8s.io/tracker-developers created
+yes
+yes
+no
+no
+no
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+api        2/2     2            2           10m
+frontend   3/3     3            3           18m
+deployment.apps/frontend scaled
+Error from server (Forbidden): secrets is forbidden: User "dana" cannot list resource "secrets" in API group "" in the namespace "tracker"
+Error from server (Forbidden): pods "archiver" is forbidden: User "dana" cannot delete resource "pods" in API group "" in the namespace "tracker"

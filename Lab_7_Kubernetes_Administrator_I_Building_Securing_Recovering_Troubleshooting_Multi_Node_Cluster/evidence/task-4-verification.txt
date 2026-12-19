@@ -1,0 +1,75 @@
+TASK 4 - SERVICES, DNS, INGRESS AND NETWORKPOLICIES
+Sat Dec 19 12:23:20 UTC 2026
+===== API =====
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    2/2     2            2           3m45s
+NAME       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+api        ClusterIP   10.109.122.46   <none>        80/TCP    3m46s
+frontend   ClusterIP   10.97.127.202   <none>        80/TCP    11m
+NAME        ADDRESSTYPE   PORTS   ENDPOINTS                     AGE
+api-nlz5w   IPv4          5678    10.244.220.14,10.244.220.13   3m46s
+===== DNS =====
+NAME                       READY   STATUS    RESTARTS   AGE
+coredns-7d764666f9-q9dzv   1/1     Running   0          7m49s
+coredns-7d764666f9-rr92g   1/1     Running   0          7m48s
+===== INGRESS =====
+NAME                                        READY   STATUS    RESTARTS   AGE    IP             NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx-controller-74bf47d7f6-9qjjs   1/1     Running   0          111s   10.244.1.130   cka-control-plane   <none>           <none>
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{},"name":"tracker","namespace":"tracker"},"spec":{"ingressClassName":"nginx","rules":[{"host":"tracker.local","http":{"paths":[{"backend":{"service":{"name":"api","port":{"number":80}}},"path":"/api","pathType":"Prefix"},{"backend":{"service":{"name":"frontend","port":{"number":80}}},"path":"/","pathType":"Prefix"}]}}]}}
+  creationTimestamp: "2026-12-19T12:20:12Z"
+  generation: 1
+  name: tracker
+  namespace: tracker
+  resourceVersion: "3158"
+  uid: 70d07870-a935-4d61-b42a-707c936e464f
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: tracker.local
+    http:
+      paths:
+      - backend:
+          service:
+            name: api
+            port:
+              number: 80
+        path: /api
+        pathType: Prefix
+      - backend:
+          service:
+            name: frontend
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+status:
+  loadBalancer:
+    ingress:
+    - hostname: localhost
+===== NETWORK POLICIES =====
+NAME                       POD-SELECTOR            AGE
+allow-from-ingress-nginx   app in (api,frontend)   2m26s
+allow-frontend-to-api      app=api                 2m26s
+default-deny-ingress       <none>                  2m26s
+Name:         allow-frontend-to-api
+Namespace:    tracker
+Created on:   2026-12-19 12:20:55 +0000 UTC
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=api
+  Allowing ingress traffic:
+    To Port: 5678/TCP
+    From:
+      PodSelector: app=frontend
+  Not affecting egress traffic
+  Policy Types: Ingress
+===== TRAFFIC TESTS =====
+tracker-api v1: shipments OK
+<h1>Tracker frontend</h1>
+tracker-api v1: shipments OK
