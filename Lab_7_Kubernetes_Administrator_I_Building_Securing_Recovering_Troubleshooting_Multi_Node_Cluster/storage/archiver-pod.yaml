@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: archiver
+  namespace: tracker
+  labels:
+    app: archiver
+spec:
+  containers:
+  - name: archiver
+    image: busybox:1.36
+    command: ["sh", "-c", "while true; do echo \"$(date -u) shipment-archive-entry\" >> /archive/log.txt; sleep 10; done"]
+    resources:
+      requests:
+        cpu: 10m
+        memory: 8Mi
+      limits:
+        cpu: 50m
+        memory: 32Mi
+    volumeMounts:
+    - name: archive
+      mountPath: /archive
+  volumes:
+  - name: archive
+    persistentVolumeClaim:
+      claimName: archive-pvc

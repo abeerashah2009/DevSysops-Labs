@@ -1,0 +1,41 @@
+== Task 1: cluster and CNI ==
+[PASS] 3 nodes Ready
+[PASS] calico-node ready on all nodes
+== Task 2: workloads ==
+[PASS] frontend has 3 ready replicas
+[PASS] frontend runs nginx:1.26-alpine
+[PASS] rolling update maxUnavailable=0
+[PASS] readiness probe on /healthz
+[PASS] secret mounted in frontend
+== Task 3: helm, scheduling, quotas ==
+[PASS] metrics-server helm release deployed
+[PASS] kubectl top nodes works
+[PASS] cka-worker2 tainted dedicated=batch
+[PASS] nightly-report job succeeded
+[PASS] batch quota and limitrange exist
+[PASS] frontend PDB exists
+== Task 4: networking ==
+[PASS] ingress serves frontend
+[PASS] ingress serves api
+[PASS] frontend can reach api
+[PASS] default namespace blocked from api
+== Task 5: storage ==
+[PASS] archive-pvc Bound
+[PASS] data-redis-0 Bound
+[PASS] redis key persisted
+[PASS] archive log on cka-worker
+== Task 6: RBAC ==
+[PASS] dana can list pods
+[PASS] dana cannot delete pods
+[PASS] dana can scale deployments
+[PASS] deploy-bot can list nodes
+== Task 7: etcd ==
+[PASS] off-node snapshot exists
+[PASS] etcd uses restored data dir
+[PASS] post-backup configmap absent
+== Task 8: troubleshooting ==
+[PASS] scheduler Running with correct kubeconfig
+[PASS] coredns 2 ready replicas
+[PASS] api service has endpoints
+
+Result: 31 passed, 0 failed
