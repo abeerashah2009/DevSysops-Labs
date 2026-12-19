@@ -1,0 +1,20 @@
+=== DOCKER DAEMON SETTINGS ===
+Version=29.9.0
+Logging=json-file
+LiveRestore=true
+Storage=overlayfs
+Cgroup=2
+
+=== CONFIG VALIDATION ===
+configuration OK
+
+=== DAEMON CONFIG ===
+{
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "10m",
+    "max-file": "3"
+  },
+  "live-restore": true,
+  "userland-proxy": true
+}

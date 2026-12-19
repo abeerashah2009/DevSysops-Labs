@@ -1,0 +1,48 @@
+=== SAVE IMAGE ===
+-rw------- 1 ubuntu docker 14M Dec 19 06:42 layers/layer-demo.tar
+
+=== ARCHIVE CONTENTS ===
+blobs/
+blobs/sha256/
+blobs/sha256/08bc4e534116aa76b16015484b82eac51f9a593416feae9296c8a2d4bb7aa4a2
+blobs/sha256/28fc10b425bd65ba1a1d412f8c3994b1d10c6e7d409a297ab445d97405f723c0
+blobs/sha256/2c593cee704485b8dffcf88892c9c4f79bc16fee57126185291ce327e48d136c
+blobs/sha256/8b8495f35ae7c82a0900798335775b56683404b62a4506d78b836a6b7316f292
+blobs/sha256/d18d2abe0d12ee471dd90a835c0a62cb672022bb7d2d93dee8583c8d4bc2ecef
+blobs/sha256/d724c094bb5d2160a0d6b2417511cc5d2d07287516b78fff0abd5f7ba3bdb85d
+blobs/sha256/ee217436cd34b9f1b44eb0e2a12f29e36cf0ba37d1349a71475c2c7750961184
+blobs/sha256/fa245562ef847e48b1627588e46fcf4cbb8a6631e51b7c6db7bebb84edfd557c
+index.json
+manifest.json
+oci-layout
+repositories
+
+=== REMOVE IMAGE WHILE CONTAINER EXISTS ===
+Error response from daemon: conflict: unable to remove repository reference "layer-demo:1" (must force) - container b9073f1f36b7 is using its referenced image ee217436cd34
+Expected: image is referenced by cow-demo
+
+=== REMOVE CONTAINER ===
+cow-demo
+
+=== REMOVE IMAGE ===
+Untagged: layer-demo:1
+Deleted: sha256:ee217436cd34b9f1b44eb0e2a12f29e36cf0ba37d1349a71475c2c7750961184
+
+=== LOAD IMAGE FROM ARCHIVE ===
+Loaded image: layer-demo:1
+
+=== VERIFY LOADED IMAGE ===
+ID=sha256:ee217436cd34b9f1b44eb0e2a12f29e36cf0ba37d1349a71475c2c7750961184 Layers=3
+
+=== DOCKER STORAGE SUMMARY ===
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          7         0         245.5MB   245.5MB (100%)
+Containers      0         0         0B        0B
+Local Volumes   0         0         0B        0B
+Build Cache     5         0         103B      103B
+
+=== TASK 2 FINAL CHECKS ===
+PASS: image archive exists
+PASS: 3 rootfs layers
+sha256:08bc4e534116aa76b16015484b82eac51f9a593416feae9296c8a2d4bb7aa4a2
+PASS: Alpine base layer is shared

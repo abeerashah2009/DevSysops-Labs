@@ -1,0 +1,33 @@
+=== DOCKER CLI ===
+Docker version 29.9.0, build f415da8
+
+=== DOCKER COMPOSE ===
+Docker Compose version v5.6.0
+
+=== DOCKER SERVICE ===
+active
+
+=== DOCKER PACKAGES ===
+containerd.io 2.4.1-2~ubuntu.24.04~noble
+docker-ce 5:29.9.0-1~ubuntu.24.04~noble
+docker-ce-cli 5:29.9.0-1~ubuntu.24.04~noble
+docker.io 
+
+=== DOCKER DAEMON CONFIG ===
+No daemon.json found
+
+=== DOCKER INFO ===
+Client: Docker Engine - Community
+ Version:    29.9.0
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.38.0
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.6.0
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+
+Server:
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock

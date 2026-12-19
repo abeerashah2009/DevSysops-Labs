@@ -1,0 +1,35 @@
+=== START NAMESPACE CONTAINER ===
+c6d40f71248301aefa049bae2a5dbc0517d35f2efac616ecad83c6a71effdb85
+host PID of container process: 48155
+
+=== CONTAINER PROCESSES ===
+PID   USER     TIME  COMMAND
+    1 root      0:00 sleep 3600
+    7 root      0:00 ps
+
+=== NAMESPACES ===
+        NS TYPE   NPROCS   PID USER COMMAND
+4026531834 time      244     1 root /usr/lib/systemd/systemd --system --deserialize=96
+4026531837 user      242     1 root /usr/lib/systemd/systemd --system --deserialize=96
+4026532320 mnt         1 48155 root sleep 3600
+4026532321 uts         1 48155 root sleep 3600
+4026532322 ipc         1 48155 root sleep 3600
+4026532323 pid         1 48155 root sleep 3600
+4026532324 cgroup      1 48155 root sleep 3600
+4026532325 net         1 48155 root sleep 3600
+
+=== PID NAMESPACE LINKS ===
+pid:[4026531836]
+pid:[4026532323]
+
+=== CONTAINER HOSTNAME ===
+ns-demo-host
+
+=== CONTAINER NETWORK ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if19        UP             172.17.0.2/16 
+
+=== USER IDENTITY ===
+uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(disk),10(wheel),11(floppy),20(dialout),26(tape),27(video)
+USER         PID CMD
+root       48155 sleep 3600

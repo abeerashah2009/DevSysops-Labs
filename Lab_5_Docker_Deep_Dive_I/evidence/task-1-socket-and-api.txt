@@ -1,0 +1,27 @@
+=== DOCKER SOCKET ===
+srw-rw---- 1 root docker 0 Dec 19 06:37 /var/run/docker.sock
+
+=== USER GROUP ===
+docker adm cdrom sudo dip lxd ubuntu
+
+=== DOCKER GROUP CHECK ===
+docker
+
+=== ENGINE API DIRECT CALL ===
+{
+  "Version": "27.5.1",
+  "ApiVersion": "1.47",
+  "Os": "linux",
+  "Arch": "amd64"
+}
+
+=== HELLO WORLD TEST ===
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pulling fs layer
+4f55086f7dd0: Verifying Checksum
+4f55086f7dd0: Download complete
+4f55086f7dd0: Pull complete
+Digest: sha256:8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1
+Status: Downloaded newer image for hello-world:latest
+Hello from Docker!

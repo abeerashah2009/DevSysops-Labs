@@ -1,0 +1,12 @@
+Task 5: Private Registry and Digest Distribution
+Registry: localhost:5000
+Persistent volume: registry-data
+Registry health: HTTP 200
+Image: northwind/api
+Version 1.0.0 digest: sha256:794c76983147d93dc86420f0775a20cff89bdccb720d14b05c9fc3737916faa0
+Version 1.1.0 digest: sha256:23146dece39425cb3797af1e9a01dbd3fdb219f95da589e3920eab38c0c47c70
+Catalog: northwind/api
+Tags: 1.0.0, 1.1.0
+Digest pull: PASS
+Digest run APP_VERSION: 1.0.0
+Restart policy: unless-stopped

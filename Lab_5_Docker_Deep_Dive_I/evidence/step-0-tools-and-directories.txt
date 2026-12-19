@@ -1,0 +1,20 @@
+=== HELPER TOOLS ===
+/usr/bin/curl
+/usr/bin/jq
+/usr/bin/tree
+/usr/bin/unshare
+/usr/bin/nsenter
+/usr/sbin/ip
+
+=== DIRECTORY STRUCTURE ===
+.
+├── app
+├── backup
+├── bin
+├── evidence
+├── layers
+├── proxy
+│   └── conf.d
+└── troubleshoot
+
+9 directories

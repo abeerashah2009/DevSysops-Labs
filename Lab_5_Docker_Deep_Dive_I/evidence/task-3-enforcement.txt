@@ -1,0 +1,20 @@
+=== PID LIMIT TEST ===
+sh: can't fork: Resource temporarily unavailable
+exit: 2
+pids.current: 49
+
+=== CPU LIMIT TEST ===
+limited CPU=51.20%
+nr_throttled 66
+throttled_usec 3227462
+
+=== UPDATE MEMORY LIMIT ===
+limited
+memory.max: 268435456
+
+=== RESTART CONTAINER ===
+limited
+
+real	0m2.503s
+user	0m0.012s
+sys	0m0.008s

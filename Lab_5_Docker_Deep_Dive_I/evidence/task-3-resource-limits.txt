@@ -1,0 +1,7 @@
+=== START RESOURCE-LIMITED CONTAINER ===
+dc52623f188d0beb5101c729bb3dee903b07dafc580a6f0c6a45549dbcc60f2e
+cgroup: /sys/fs/cgroup/system.slice/docker-dc52623f188d0beb5101c729bb3dee903b07dafc580a6f0c6a45549dbcc60f2e.scope
+memory.max: 134217728
+cpu.max:    50000 100000
+pids.max:   50
+limited 352KiB / 128MiB

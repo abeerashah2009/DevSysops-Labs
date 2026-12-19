@@ -1,0 +1,13 @@
+=== REDIS VOLUME ===
+redis-data
+=== API HARDENING ===
+/api1 ro=true caps=[ALL] health=healthy
+/api2 ro=true caps=[ALL] health=healthy
+=== PROXY TO API TO REDIS ===
+proxy -> api -> redis: OK
+=== PROXY CUSTOM HEADER ===
+X-Served-By: northwind-proxy
+=== BACKUP ===
+backup: OK
+=== NGINX CUSTOM ENDPOINT ===
+served by northwind proxy

@@ -1,0 +1,16 @@
+=== HOST INFORMATION ===
+Ubuntu 24.04.5 LTS
+7.0.0-1014-aws
+
+=== CPU ===
+2
+
+=== MEMORY ===
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.5Gi       1.2Gi        17Mi       1.3Gi       2.2Gi
+
+=== DISK ===
+/dev/root        29G  7.9G   21G  28% /
+
+=== CGROUP ===
+cgroup2fs

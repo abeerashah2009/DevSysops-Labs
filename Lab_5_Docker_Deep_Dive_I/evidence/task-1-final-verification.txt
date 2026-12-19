@@ -1,0 +1,8 @@
+server=27.5.1
+containerd.io
+docker-ce
+docker-ce-cli
+group: OK
+overlay2 true json-file
+10m
+active

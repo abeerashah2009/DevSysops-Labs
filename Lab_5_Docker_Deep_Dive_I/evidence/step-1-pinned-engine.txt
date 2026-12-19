@@ -1,0 +1,16 @@
+=== PINNED DOCKER PACKAGES ===
+containerd.io
+docker-ce
+docker-ce-cli
+gdm3
+nice-dcv-server
+nice-dcv-web-viewer
+nice-xdcv
+
+=== INSTALLED VERSIONS ===
+containerd.io 2.4.1-2~ubuntu.24.04~noble
+docker-ce 5:29.9.0-1~ubuntu.24.04~noble
+docker-ce-cli 5:29.9.0-1~ubuntu.24.04~noble
+
+=== REPOSITORY CONFIG ===
+-rw-r--r-- 1 root root 152 Jun 19 18:25 /etc/apt/sources.list.d/docker.sources

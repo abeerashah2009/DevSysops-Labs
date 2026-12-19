@@ -1,0 +1,20 @@
+=== REPEAT OOM TEST ===
+oom-test
+exit code: 137
+
+=== CONTAINER OOM STATUS ===
+status=exited exit=137 oomkilled=true error=
+
+=== MEMORY CGROUP EVENTS ===
+cat: /sys/fs/cgroup/system.slice/docker-d801dc7548db23894901193da4e2da22160a6602716c002814f46207383fb3b4.scope/memory.events: No such file or directory
+
+=== KERNEL OOM LOG ===
+[ 1116.924303] Memory cgroup out of memory: Killed process 52367 (python) total-vm:218992kB, anon-rss:64956kB, file-rss:5888kB, shmem-rss:0kB, UID:0 pgtables:200kB oom_score_adj:0
+[ 1140.696387] Memory cgroup out of memory: Killed process 53386 (python) total-vm:218992kB, anon-rss:64980kB, file-rss:5636kB, shmem-rss:0kB, UID:0 pgtables:200kB oom_score_adj:0
+
+=== REMOVE NAMESPACE TEST CONTAINER ===
+ns-demo
+
+=== FINAL VERIFICATION ===
+268435456 500000000 50
+true 137

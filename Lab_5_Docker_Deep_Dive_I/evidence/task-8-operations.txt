@@ -1,0 +1,9 @@
+=== TASK 8 VERIFICATION ===
+crashy: restarts=3 exit=3
+nw-batch: exit=0 oom=false
+/nw-report: health=healthy
+/nw-admin: health=healthy
+/nw-worker: health=healthy
+REDIS_HOST=redis
+{"status":"ok"}
+

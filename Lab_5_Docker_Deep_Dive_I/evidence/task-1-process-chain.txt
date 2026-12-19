@@ -1,0 +1,25 @@
+=== PROCESS CHAIN ===
+  39499       1 root     /usr/bin/containerd-shim-runc-v2 -namespace moby -id 206076008e4474959e76877c64f8bf1e393d50cf95d019f8e10104bc04aa9f03 -address /run/containerd/containerd.sock
+  39531   39499 root      \_ sleep 600
+
+=== CONTAINERD CONTAINERS ===
+CONTAINER                                                           IMAGE    RUNTIME                  
+206076008e4474959e76877c64f8bf1e393d50cf95d019f8e10104bc04aa9f03    -        io.containerd.runc.v2    
+
+=== CONTAINERD TASKS ===
+TASK                                                                PID      STATUS    
+206076008e4474959e76877c64f8bf1e393d50cf95d019f8e10104bc04aa9f03    39531    RUNNING
+
+=== DOCKER DATA DIRECTORY ===
+buildkit
+containers
+engine-id
+image
+network
+overlay2
+plugins
+rootfs
+runtimes
+swarm
+tmp
+volumes

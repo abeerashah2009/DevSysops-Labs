@@ -1,0 +1,25 @@
+=== PULLING LAB IMAGES ===
+
+Pulling alpine:3.20
+docker.io/library/alpine:3.20
+
+Pulling python:3.12-slim
+docker.io/library/python:3.12-slim
+
+Pulling redis:7.2-alpine
+docker.io/library/redis:7.2-alpine
+
+Pulling nginx:1.27-alpine
+docker.io/library/nginx:1.27-alpine
+
+Pulling registry:2.8.3
+docker.io/library/registry:2.8.3
+
+=== IMAGE INVENTORY ===
+REPOSITORY:TAG       IMAGE ID       SIZE
+python:3.12-slim     723f5e668f12   120MB
+redis:7.2-alpine     80e30606f3b7   39.1MB
+alpine:3.20          bf8527eb54c3   7.81MB
+hello-world:latest   e2ac70e7319a   10.1kB
+nginx:1.27-alpine    6769dc3a703c   48.2MB
+registry:2.8.3       26b2eb03618e   25.4MB

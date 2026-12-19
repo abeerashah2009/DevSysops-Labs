@@ -1,0 +1,16 @@
+Task 6: Docker Networking
+Default bridge DNS: web-default lookup failed as expected
+northwind-net subnet: 172.30.0.0/24
+mgmt-net subnet: 172.31.0.0/24
+Redis IP: 172.30.0.2
+API1 IP: 172.30.0.3
+API2 IP: 172.30.0.4
+Shared Redis counter: 5
+Docker embedded DNS: 127.0.0.11
+API alias: api. resolves to both replicas
+Network isolation: DNS failure and IP timeout verified
+Toolbox networks: 2
+Toolbox API health: PASS
+Published port: 127.0.0.1:8081 -> container:8000
+Docker NAT rule: verified
+Published API response: PASS (hits=5); health recheck after container removal: NOT RUN

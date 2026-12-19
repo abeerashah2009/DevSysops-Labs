@@ -1,0 +1,25 @@
+=== CONTAINER STATUS ===
+CONTAINER ID   IMAGE         COMMAND       CREATED         STATUS         PORTS     NAMES
+0949001bd881   alpine:3.21   "sleep 300"   7 seconds ago   Up 7 seconds             engine-inspect
+
+=== CONTAINER DETAILS ===
+ID=0949001bd881ddcf59bb82da21ef9ab3d6c809d8d143cb7b44a4a08730815f00 PID=29445 Status=running Runtime=runc
+
+=== RUNTIME PROCESSES ===
+    945       1 containerd      /usr/bin/containerd
+  26735       1 dockerd         /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+  29422       1 containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id 0949001bd881ddcf59bb82da21ef9ab3d6c809d8d143cb7b44a4a08730815f00 -address /run/containerd/containerd.sock
+  29445   29422 sleep           sleep 300
+
+=== NAMESPACE DETAILS ===
+total 0
+lrwxrwxrwx 1 root root 0 Dec 19 06:35 cgroup -> cgroup:[4026532322]
+lrwxrwxrwx 1 root root 0 Dec 19 06:35 ipc -> ipc:[4026532320]
+lrwxrwxrwx 1 root root 0 Dec 19 06:35 mnt -> mnt:[4026532318]
+lrwxrwxrwx 1 root root 0 Dec 19 06:35 net -> net:[4026532323]
+lrwxrwxrwx 1 root root 0 Dec 19 06:35 pid -> pid:[4026532321]
+lrwxrwxrwx 1 root root 0 Dec 19 06:35 pid_for_children -> pid:[4026532321]
+lrwxrwxrwx 1 root root 0 Dec 19 06:35 time -> time:[4026532444]
+lrwxrwxrwx 1 root root 0 Dec 19 06:35 time_for_children -> time:[4026532444]
+lrwxrwxrwx 1 root root 0 Dec 19 06:35 user -> user:[4026531837]
+lrwxrwxrwx 1 root root 0 Dec 19 06:35 uts -> uts:[4026532319]

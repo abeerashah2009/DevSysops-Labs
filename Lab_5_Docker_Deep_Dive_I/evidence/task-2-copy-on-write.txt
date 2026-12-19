@@ -1,0 +1,36 @@
+=== START CONTAINER ===
+b9073f1f36b708e29a07288328741cc1e509311fd24ad5a42a417dfa3b656adc
+
+=== MODIFY CONTAINER FILESYSTEM ===
+
+=== DOCKER DIFF ===
+C /root
+A /root/notes.txt
+C /etc
+D /etc/northwind-release
+
+=== UPPER DIRECTORY ===
+/var/lib/docker/overlay2/c25cc5269f4f1c0f220fab9cd7527a5e398bb704a2ab23de1a43dc484c4f0c9d/diff
+
+=== UPPER DIRECTORY CONTENTS ===
+total 16
+drwxr-xr-x 4 root root 4096 Dec 19 06:41 .
+drwx--x--- 5 root root 4096 Dec 19 06:41 ..
+drwxr-xr-x 2 root root 4096 Dec 19 06:41 etc
+drwx------ 2 root root 4096 Dec 19 06:41 root
+
+=== WHITEOUT CHECK ===
+total 8
+drwxr-xr-x 2 root root 4096 Dec 19 06:41 .
+drwxr-xr-x 4 root root 4096 Dec 19 06:41 ..
+c--------- 2 root root 0, 0 Dec 19 06:41 northwind-release
+
+=== READ UPPER NOTES ===
+Northwind container notes
+
+=== NEW CONTAINER ORIGINAL FILE CHECK ===
+northwind build layer
+
+=== CONTAINER SIZE ===
+CONTAINER ID   IMAGE          COMMAND        CREATED        STATUS                  PORTS     NAMES      SIZE
+b9073f1f36b7   layer-demo:1   "sleep 3600"   1 second ago   Up Less than a second             cow-demo   26B (virtual 13.1MB)

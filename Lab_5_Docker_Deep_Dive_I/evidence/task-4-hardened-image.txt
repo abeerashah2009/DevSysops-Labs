@@ -1,0 +1,28 @@
+=== TASK 4 IMAGE SIZES ===
+TAG       SIZE
+1.0.0     140MB
+naive     505MB
+
+=== RUNTIME USER ===
+app
+
+=== HEALTHCHECK ===
+healthcheck: present
+
+=== VERSION LABEL ===
+1.0.0
+
+=== SECRET EXCLUSION ===
+.env not in image: OK
+
+=== IMAGE SIZE MB ===
+139
+
+=== HEALTHCHECK SMOKE TEST ===
+Container health: healthy
+Health endpoint: HTTP 200
+Redis unavailable response: HTTP 503 (expected)
+
+=== CACHE TEST ===
+Naive: dependencies reinstalled
+Optimized: pip install CACHED

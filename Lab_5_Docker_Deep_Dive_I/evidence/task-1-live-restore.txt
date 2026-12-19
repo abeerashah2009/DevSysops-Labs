@@ -1,0 +1,10 @@
+=== BEFORE DOCKER RESTART ===
+arch-demo Up 6 seconds
+
+=== RESTART DOCKER ===
+
+=== AFTER DOCKER RESTART ===
+arch-demo Up 12 seconds
+
+=== CONTAINER PROCESS ===
+Status=running PID=39531

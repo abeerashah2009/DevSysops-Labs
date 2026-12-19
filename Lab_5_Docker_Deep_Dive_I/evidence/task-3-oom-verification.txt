@@ -1,0 +1,12 @@
+=== OOM TEST ===
+exit code: 137
+
+=== OOM STATUS ===
+status=exited exit=137 oomkilled=false
+
+=== KERNEL OOM LOG ===
+[ 1116.924303] Memory cgroup out of memory: Killed process 52367 (python) total-vm:218992kB, anon-rss:64956kB, file-rss:5888kB, shmem-rss:0kB, UID:0 pgtables:200kB oom_score_adj:0
+
+=== FINAL VERIFICATION ===
+268435456 500000000 50
+false 137
