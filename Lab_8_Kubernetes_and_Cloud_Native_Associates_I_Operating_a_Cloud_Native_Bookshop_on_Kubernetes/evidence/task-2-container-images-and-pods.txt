@@ -1,0 +1,55 @@
+===== TASK 2: CONTAINER IMAGE AND PODS =====
+Sun Dec 20 07:36:36 UTC 2026
+===== IMAGES =====
+IMAGE                   ID             DISK USAGE   CONTENT SIZE   EXTRA
+bookshop/frontend:1.0   02992964de65       73.7MB           21MB
+bookshop/frontend:2.0   d837cefad2ca       73.7MB           21MB
+===== IMAGE USER AND PORT =====
+User=101 Ports={"8080/tcp":{}}
+===== KIND NODE IMAGES =====
+--- bookshop-control-plane ---
+docker.io/bookshop/frontend                     1.0                  ba0d509ebcb82       21MB
+docker.io/bookshop/frontend                     2.0                  21e779274ab3d       21MB
+--- bookshop-worker ---
+docker.io/bookshop/frontend                     1.0                  ba0d509ebcb82       21MB
+docker.io/bookshop/frontend                     2.0                  21e779274ab3d       21MB
+--- bookshop-worker2 ---
+docker.io/bookshop/frontend                     1.0                  ba0d509ebcb82       21MB
+docker.io/bookshop/frontend                     2.0                  21e779274ab3d       21MB
+===== FE-POD =====
+NAME     READY   STATUS    RESTARTS        AGE     IP           NODE              NOMINATED NODE   READINESS GATES   LABELS
+fe-pod   1/1     Running   1 (6m26s ago)   6m33s   10.244.1.2   bookshop-worker   <none>           <none>            app=fe-pod,tier=web
+Running restarts=1
+===== FE-INIT =====
+NAME      READY   STATUS    RESTARTS   AGE   IP           NODE               NOMINATED NODE   READINESS GATES
+fe-init   1/1     Running   0          66s   10.244.2.5   bookshop-worker2   <none>           <none>
+generated-by: init-container
+init exit code: 0
+===== FE-INIT MANIFEST =====
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fe-init
+  namespace: default
+  labels:
+    app: fe-init
+spec:
+  volumes:
+  - name: extra
+    emptyDir: {}
+  initContainers:
+  - name: generate
+    image: bookshop/frontend:1.0
+    command: ["sh", "-c", "echo 'generated-by: init-container' > /work/info.txt"]
+    volumeMounts:
+    - name: extra
+      mountPath: /work
+  containers:
+  - name: web
+    image: bookshop/frontend:1.0
+    ports:
+    - containerPort: 8080
+    volumeMounts:
+    - name: extra
+      mountPath: /usr/share/nginx/html/extra
+      readOnly: true

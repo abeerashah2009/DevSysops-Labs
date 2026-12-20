@@ -1,0 +1,72 @@
+TASK 8: OBSERVABILITY AND AUTOSCALING
+Sun Dec 20 09:01:16 UTC 2026
+=== METRICS SERVER ===
+NAME                     SERVICE                      AVAILABLE   AGE
+v1beta1.metrics.k8s.io   kube-system/metrics-server   True        16m
+NAME                     CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+bookshop-control-plane   201m         10%      687Mi           17%
+bookshop-worker          79m          3%       475Mi           12%
+bookshop-worker2         74m          3%       269Mi           7%
+=== PROMETHEUS ===
+NAME: prom
+LAST DEPLOYED: Sun Dec 20 08:57:07 2026
+NAMESPACE: monitoring
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+NOTES:
+The Prometheus server can be accessed via port 80 on the following DNS name from within your cluster:
+prom-prometheus-server.monitoring.svc.cluster.local
+
+
+Get the Prometheus server URL by running these commands in the same shell:
+  export POD_NAME=$(kubectl get pods --namespace monitoring -l "app.kubernetes.io/name=prometheus,app.kubernetes.io/instance=prom" -o jsonpath="{.items[0].metadata.name}")
+  kubectl --namespace monitoring port-forward $POD_NAME 9090
+#################################################################################
+######   WARNING: Persistence is disabled!!! You will lose your data when   #####
+######            the Server pod is terminated.                             #####
+#################################################################################
+
+
+
+
+
+For more information on running Prometheus, visit:
+https://prometheus.io/
+NAME                                       READY   STATUS    RESTARTS   AGE
+prom-kube-state-metrics-58b5757c5d-tbhh7   1/1     Running   0          10m
+prom-prometheus-server-6554bc569b-mj9s2    2/2     Running   0          5m9s
+=== HPA AFTER LOAD TEST ===
+NAME      REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+catalog   Deployment/catalog   cpu: 10%/50%   2         5         2          3m53s
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+catalog   2/2     2            2           67m
+=== LOAD GENERATOR ===
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+loadgen   0/0     0            0           3m8s
+=== PROMETHEUS VALUES ===
+alertmanager:
+  enabled: false
+
+prometheus-pushgateway:
+  enabled: false
+
+prometheus-node-exporter:
+  enabled: false
+
+kube-state-metrics:
+  enabled: true
+
+server:
+  retention: 6h
+  persistentVolume:
+    enabled: false
+  global:
+    scrape_interval: 30s
+    evaluation_interval: 30s
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 768Mi

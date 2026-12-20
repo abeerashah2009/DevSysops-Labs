@@ -1,0 +1,85 @@
+Sun Dec 20 07:45:55 UTC 2026
+===== DEPLOYMENT =====
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                  SELECTOR
+frontend   3/3     3            3           8m27s   web          bookshop/frontend:2.0   app=frontend
+NAME                  DESIRED   CURRENT   READY   AGE
+frontend-68689b8d75   0         0         0       8m27s
+frontend-75c79d5846   3         3         3       7m49s
+frontend-cf669dbd5    0         0         0       2m49s
+NAME                        READY   STATUS    RESTARTS   AGE     IP           NODE               NOMINATED NODE   READINESS GATES
+frontend-75c79d5846-6x4xf   1/1     Running   0          7m45s   10.244.1.7   bookshop-worker    <none>           <none>
+frontend-75c79d5846-phq7w   1/1     Running   0          7m49s   10.244.1.6   bookshop-worker    <none>           <none>
+frontend-75c79d5846-s8m8p   1/1     Running   0          7m47s   10.244.2.9   bookshop-worker2   <none>           <none>
+===== OWNER AND QOS =====
+frontend-75c79d5846-6x4xf owner=ReplicaSet/frontend-75c79d5846 qos=Burstable
+frontend-75c79d5846-phq7w owner=ReplicaSet/frontend-75c79d5846 qos=Burstable
+frontend-75c79d5846-s8m8p owner=ReplicaSet/frontend-75c79d5846 qos=Burstable
+===== ROLLOUT HISTORY =====
+deployment.apps/frontend
+REVISION  CHANGE-CAUSE
+1         initial release 1.0
+3         upgrade to 2.1
+4         upgrade to 2.0
+
+===== FINAL IMAGE AND READY COUNT =====
+ready=3 image=bookshop/frontend:2.0
+===== FAILED RELEASE DIAGNOSTICS =====
+7m45s       Normal    SuccessfulDelete    replicaset/frontend-68689b8d75   Deleted pod: frontend-68689b8d75-269l9
+7m45s       Normal    Scheduled           pod/frontend-75c79d5846-6x4xf    Successfully assigned bookshop/frontend-75c79d5846-6x4xf to bookshop-worker
+7m44s       Normal    Killing             pod/frontend-68689b8d75-p62tj    Stopping container web
+7m44s       Normal    SuccessfulDelete    replicaset/frontend-68689b8d75   Deleted pod: frontend-68689b8d75-p62tj
+7m44s       Normal    Started             pod/frontend-75c79d5846-6x4xf    Container started
+7m44s       Normal    ScalingReplicaSet   deployment/frontend              Scaled down replica set frontend-68689b8d75 from 1 to 0
+2m49s       Normal    SuccessfulCreate    replicaset/frontend-cf669dbd5    Created pod: frontend-cf669dbd5-kjctw
+2m48s       Normal    Scheduled           pod/frontend-cf669dbd5-kjctw     Successfully assigned bookshop/frontend-cf669dbd5-kjctw to bookshop-worker2
+77s         Warning   Failed              pod/frontend-cf669dbd5-kjctw     Error: ErrImagePull
+77s         Warning   Failed              pod/frontend-cf669dbd5-kjctw     Failed to pull image "bookshop/frontend:2.1": failed to pull and unpack image "docker.io/bookshop/frontend:2.1": failed to resolve reference "docker.io/bookshop/frontend:2.1": failed to do request: Head "https://registry-1.docker.io/v2/bookshop/frontend/manifests/2.1": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+77s         Normal    Pulling             pod/frontend-cf669dbd5-kjctw     Pulling image "bookshop/frontend:2.1"
+23s         Warning   Failed              pod/frontend-cf669dbd5-kjctw     Error: ImagePullBackOff
+23s         Normal    BackOff             pod/frontend-cf669dbd5-kjctw     Back-off pulling image "bookshop/frontend:2.1"
+22s         Normal    SuccessfulDelete    replicaset/frontend-cf669dbd5    Deleted pod: frontend-cf669dbd5-kjctw
+22s         Normal    ScalingReplicaSet   deployment/frontend              (combined from similar events): Scaled down replica set frontend-cf669dbd5 from 1 to 0
+===== MANIFEST =====
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: bookshop
+  labels:
+    app: frontend
+    tier: web
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: frontend
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: frontend
+        tier: web
+    spec:
+      containers:
+      - name: web
+        image: bookshop/frontend:1.0
+        ports:
+        - name: http
+          containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 5
+        resources:
+          requests:
+            cpu: 25m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 64Mi

@@ -1,0 +1,48 @@
+===== LAB 8 ENVIRONMENT SETUP =====
+Sun Dec 20 07:27:08 UTC 2026
+
+===== SYSTEM =====
+Ubuntu 24.04.5 LTS
+x86_64
+===== TOOL VERSIONS =====
+Client 29.9.0 / Server 29.9.0
+kind v0.33.0 go1.26.7 linux/amd64
+Client Version: v1.35.8
+Kustomize Version: v5.7.1
+v3.15.2+g1a500d5
+===== KIND CLUSTER =====
+bookshop
+Kubernetes control plane is running at https://127.0.0.1:46745
+CoreDNS is running at https://127.0.0.1:46745/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+===== NODES =====
+NAME                     STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION   CONTAINER-RUNTIME
+bookshop-control-plane   Ready    control-plane   43s   v1.35.8   172.18.0.4    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1014-aws   containerd://2.3.4
+bookshop-worker          Ready    <none>          30s   v1.35.8   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1014-aws   containerd://2.3.4
+bookshop-worker2         Ready    <none>          30s   v1.35.8   172.18.0.3    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1014-aws   containerd://2.3.4
+===== SYSTEM PODS =====
+NAME                                             READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+coredns-7d764666f9-4vc2t                         1/1     Running   0          35s   10.244.0.4   bookshop-control-plane   <none>           <none>
+coredns-7d764666f9-vdt7d                         1/1     Running   0          35s   10.244.0.3   bookshop-control-plane   <none>           <none>
+etcd-bookshop-control-plane                      1/1     Running   0          42s   172.18.0.4   bookshop-control-plane   <none>           <none>
+kindnet-p56fm                                    1/1     Running   0          31s   172.18.0.2   bookshop-worker          <none>           <none>
+kindnet-sbjwq                                    1/1     Running   0          30s   172.18.0.3   bookshop-worker2         <none>           <none>
+kindnet-x5w4x                                    1/1     Running   0          36s   172.18.0.4   bookshop-control-plane   <none>           <none>
+kube-apiserver-bookshop-control-plane            1/1     Running   0          40s   172.18.0.4   bookshop-control-plane   <none>           <none>
+kube-controller-manager-bookshop-control-plane   1/1     Running   0          40s   172.18.0.4   bookshop-control-plane   <none>           <none>
+kube-proxy-8bvbf                                 1/1     Running   0          36s   172.18.0.4   bookshop-control-plane   <none>           <none>
+kube-proxy-nsl7n                                 1/1     Running   0          30s   172.18.0.3   bookshop-worker2         <none>           <none>
+kube-proxy-pc4zb                                 1/1     Running   0          31s   172.18.0.2   bookshop-worker          <none>           <none>
+kube-scheduler-bookshop-control-plane            1/1     Running   0          40s   172.18.0.4   bookshop-control-plane   <none>           <none>
+===== NODE ROLES =====
+NAME                     STATUS   ROLES           AGE   VERSION   LABELS
+bookshop-control-plane   Ready    control-plane   44s   v1.35.8   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=bookshop-control-plane,kubernetes.io/os=linux,node-role.kubernetes.io/control-plane=,node.kubernetes.io/exclude-from-external-load-balancers=
+bookshop-worker          Ready    <none>          31s   v1.35.8   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=bookshop-worker,kubernetes.io/os=linux
+bookshop-worker2         Ready    <none>          31s   v1.35.8   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=bookshop-worker2,kubernetes.io/os=linux
+===== PORT MAPPINGS =====
+80/tcp -> 0.0.0.0:8080
+443/tcp -> 0.0.0.0:9443
+6443/tcp -> 127.0.0.1:46745
+===== API HEALTH =====
+ok

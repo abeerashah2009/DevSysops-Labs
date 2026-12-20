@@ -1,0 +1,21 @@
+TASK 6 - STATEFUL REDIS AND PERSISTENT STORAGE
+Sun Dec 20 08:38:34 UTC 2026
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  72m
+NAME                     STATUS   ROLES           AGE   VERSION   WORKLOAD
+bookshop-control-plane   Ready    control-plane   72m   v1.35.8
+bookshop-worker          Ready    <none>          71m   v1.35.8
+bookshop-worker2         Ready    <none>          71m   v1.35.8   cache
+NAME    READY   AGE
+redis   2/2     3m52s
+NAME      READY   STATUS    RESTARTS   AGE   IP            NODE               NOMINATED NODE   READINESS GATES
+redis-0   1/1     Running   0          23s   10.244.2.24   bookshop-worker2   <none>           <none>
+redis-1   1/1     Running   0          48s   10.244.2.23   bookshop-worker2   <none>           <none>
+NAME           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-redis-0   Bound    pvc-cf7972f2-0973-473e-99b4-f5b9445a1708   1Gi        RWO            standard       <unset>                 3m52s
+data-redis-1   Bound    pvc-0066df26-3599-4a2c-aabc-3df8b935cf2e   1Gi        RWO            standard       <unset>                 48s
+PV                                         CLAIM          PATH
+pvc-0066df26-3599-4a2c-aabc-3df8b935cf2e   data-redis-1   /var/local-path-provisioner/pvc-0066df26-3599-4a2c-aabc-3df8b935cf2e_bookshop_data-redis-1
+pvc-cf7972f2-0973-473e-99b4-f5b9445a1708   data-redis-0   /var/local-path-provisioner/pvc-cf7972f2-0973-473e-99b4-f5b9445a1708_bookshop_data-redis-0
+The Phoenix Project
+PONG

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    app: fe-pod
+    tier: web
+  name: fe-pod
+spec:
+  containers:
+  - image: bookshop/frontend:1.0
+    name: fe-pod
+    ports:
+    - containerPort: 8080
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}

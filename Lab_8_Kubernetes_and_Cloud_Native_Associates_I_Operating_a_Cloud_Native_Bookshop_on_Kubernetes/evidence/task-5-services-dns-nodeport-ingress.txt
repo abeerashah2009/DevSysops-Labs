@@ -1,0 +1,42 @@
+TASK 5 - SERVICES, DNS, NODEPORT AND INGRESS
+Sun Dec 20 08:33:23 UTC 2026
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+catalog            ClusterIP   10.96.181.215   <none>        80/TCP         29m
+catalog-internal   ClusterIP   10.96.217.120   <none>        80/TCP         26m
+frontend           ClusterIP   10.96.241.85    <none>        80/TCP         29m
+frontend-np        NodePort    10.96.174.102   <none>        80:30080/TCP   26m
+NAME                     ADDRESSTYPE   PORTS   ENDPOINTS                            AGE
+catalog-internal-mlnpg   IPv4          5678    10.244.1.10,10.244.2.14              26m
+catalog-j8dg2            IPv4          5678    10.244.1.10,10.244.2.14              29m
+frontend-np-kxlm9        IPv4          8080    10.244.2.11,10.244.1.8,10.244.2.12   26m
+frontend-skskv           IPv4          8080    10.244.2.12,10.244.1.8,10.244.2.11   29m
+NAME       CLASS   HOSTS            ADDRESS   PORTS   AGE
+bookshop   nginx   bookshop.local             80      18s
+NAME                                        READY   STATUS             RESTARTS   AGE
+ingress-nginx-admission-create-qzq6c        0/1     ImagePullBackOff   0          15m
+ingress-nginx-admission-patch-8m7rl         0/1     ImagePullBackOff   0          15m
+ingress-nginx-controller-66cc56fc44-wnrtj   1/1     Running            0          35s
+
+Frontend route:
+<html>
+<head>
+    <title>502 Bad Gateway</title>
+</head>
+<body>
+    <h1>502 Bad Gateway</h1>
+    <p>server closed connection</p>
+</body>
+</html>
+Catalog route:
+<html>
+<head>
+    <title>502 Bad Gateway</title>
+</head>
+<body>
+    <h1>502 Bad Gateway</h1>
+    <p>server closed connection</p>
+</body>
+</html>
+Note: BusyBox DNS test and NodePort external access were not confirmed.
+Ingress admission jobs had image-pull issues; controller was started using the locally loaded image.

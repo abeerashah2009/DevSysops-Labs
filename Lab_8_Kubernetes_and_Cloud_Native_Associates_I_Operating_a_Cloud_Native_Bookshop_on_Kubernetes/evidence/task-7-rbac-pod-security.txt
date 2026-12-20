@@ -1,0 +1,34 @@
+TASK 7 - RBAC, SERVICE ACCOUNTS AND POD SECURITY
+Sun Dec 20 08:43:39 UTC 2026
+===== RBAC =====
+NAME            AGE
+inventory-bot   4m13s
+NAME               CREATED AT
+inventory-reader   2026-12-20T08:39:26Z
+NAME                   ROLE                    AGE
+inventory-bot-reader   Role/inventory-reader   4m13s
+yes
+no
+===== API TEST =====
+Deployments API: HTTP 200
+Secrets API: HTTP 403
+===== POD SECURITY =====
+NAME              STATUS   AGE     LABELS
+bookshop-secure   Active   3m58s   kubernetes.io/metadata.name=bookshop-secure,pod-security.kubernetes.io/enforce=restricted,pod-security.kubernetes.io/warn=restricted
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+frontend-secure   1/1     1            1           3m51s
+NAME                               READY   STATUS    RESTARTS   AGE     IP            NODE              NOMINATED NODE   READINESS GATES
+frontend-secure-665bd5c549-s2cqq   1/1     Running   0          3m51s   10.244.1.18   bookshop-worker   <none>           <none>
+uid=101(nginx) gid=101(nginx) groups=101(nginx)
+<!DOCTYPE html>
+<html>
+<head><title>Bookshop</title></head>
+<body>
+<h1>Bookshop Storefront</h1>
+<p>version: 2.0</p>
+</body>
+</html>
+Connecting to 127.0.0.1:8080 (127.0.0.1:8080)
+  HTTP/1.1 200 OK
+  Server: nginx/1.27.5
+  Date: Sun, 20 Dec 2026 08:43:41 GMT
