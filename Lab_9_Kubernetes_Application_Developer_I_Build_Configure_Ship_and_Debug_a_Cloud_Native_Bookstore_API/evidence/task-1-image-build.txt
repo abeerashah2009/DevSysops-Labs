@@ -1,0 +1,33 @@
+=== TASK 1: IMAGE BUILD AND LOAD ===
+2026-12-20T16:03:55+00:00
+
+=== Python syntax ===
+
+=== Docker images ===
+IMAGE               ID             DISK USAGE   CONTENT SIZE   EXTRA
+bookstore-api:1.0   a3b48a64aa5d        178MB         43.3MB        
+bookstore-api:2.0   8a345199a201        178MB         43.3MB        
+
+=== Non-root user and image configuration ===
+10001 PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+10001 PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+=== Local API test ===
+c1b342abf5c6bf3c8904f06e5d4efffafde93a175dd25b76fe450f80fef1ce2d
+{"app": "bookstore-api", "version": "1.0", "hostname": "c1b342abf5c6", "greeting": "Hello", "log_level": "info", "api_key_length": 0}Readiness HTTP: 200
+bs-test
+
+real	0m0.293s
+user	0m0.012s
+sys	0m0.018s
+
+=== Images on all cluster nodes ===
+--- server-0 ---
+docker.io/library/bookstore-api            1.0                     3fe3c435755fe       43.3MB
+docker.io/library/bookstore-api            2.0                     58fe90afc6eee       43.3MB
+--- agent-0 ---
+docker.io/library/bookstore-api              1.0                     3fe3c435755fe       43.3MB
+docker.io/library/bookstore-api              2.0                     58fe90afc6eee       43.3MB
+--- agent-1 ---
+docker.io/library/bookstore-api             1.0                 3fe3c435755fe       43.3MB
+docker.io/library/bookstore-api             2.0                 58fe90afc6eee       43.3MB

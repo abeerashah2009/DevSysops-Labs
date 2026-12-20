@@ -1,0 +1,66 @@
+LAB 9 - ENVIRONMENT SETUP EVIDENCE
+2026-12-20T16:00:16+00:00
+
+=== System ===
+Ubuntu 24.04.5 LTS
+2
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.2Gi       288Mi        16Mi       1.5Gi       1.5Gi
+Swap:             0B          0B          0B
+
+=== Tool Versions ===
+Docker version 29.9.0, build f415da8
+k3d version v5.9.0
+k3s version v1.35.5-k3s1 (default)
+v3.15.4+gfa9efb0
+Client Version: v1.36.2
+Kustomize Version: v5.8.1
+
+=== Docker Test ===
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
+
+=== Kubernetes Nodes ===
+NAME                STATUS   ROLES           AGE     VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION   CONTAINER-RUNTIME
+k3d-ckad-agent-0    Ready    <none>          3m9s    v1.35.8+k3s1   172.18.0.3    <none>        K3s v1.35.8+k3s1   7.0.0-1014-aws   containerd://2.2.7-k3s1
+k3d-ckad-agent-1    Ready    <none>          3m9s    v1.35.8+k3s1   172.18.0.4    <none>        K3s v1.35.8+k3s1   7.0.0-1014-aws   containerd://2.2.7-k3s1
+k3d-ckad-server-0   Ready    control-plane   3m16s   v1.35.8+k3s1   172.18.0.2    <none>        K3s v1.35.8+k3s1   7.0.0-1014-aws   containerd://2.2.7-k3s1
+
+=== Kubernetes Pods ===
+NAMESPACE     NAME                                     READY   STATUS      RESTARTS   AGE
+kube-system   coredns-c5fdd76cf-tpxq5                  1/1     Running     0          3m7s
+kube-system   helm-install-traefik-2gbgb               0/1     Completed   2          2m59s
+kube-system   helm-install-traefik-crd-gjfbh           0/1     Completed   0          2m59s
+kube-system   local-path-provisioner-d9d8769b6-8fsr6   1/1     Running     0          3m7s
+kube-system   metrics-server-7f4b6d9bd7-dkvqb          1/1     Running     0          3m5s
+kube-system   svclb-traefik-8d7e136d-97mhv             2/2     Running     0          2m26s
+kube-system   svclb-traefik-8d7e136d-9cvjl             2/2     Running     0          2m26s
+kube-system   svclb-traefik-8d7e136d-jwcl8             2/2     Running     0          2m26s
+kube-system   traefik-697644c477-4j44l                 1/1     Running     0          2m26s
+
+=== Traefik ===
+deployment "traefik" successfully rolled out
+
+=== Storage ===
+NAME                   PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+local-path (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  3m7s

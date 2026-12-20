@@ -1,0 +1,40 @@
+=== TASK 7: KUSTOMIZE AND HELM ===
+
+=== KUSTOMIZE STAGING DEPLOYMENT ===
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES              SELECTOR
+bookstore-api   2/2     2            2           2m33s   api          bookstore-api:2.0   app=bookstore-api,env=staging
+ready=2 image=bookstore-api:2.0
+
+=== STAGING CONFIGURATION ===
+NAME                          DATA   AGE
+bookstore-config-cgft49bfkb   2      2m33s
+kube-root-ca.crt              1      2m34s
+
+=== HELM RELEASE STATUS ===
+NAME: shop
+LAST DEPLOYED: Sun Dec 20 16:26:38 2026
+NAMESPACE: bookstore-helm
+STATUS: deployed
+REVISION: 3
+TEST SUITE: None
+
+=== HELM HISTORY ===
+REVISION	UPDATED                 	STATUS    	CHART                	APP VERSION	DESCRIPTION     
+1       	Sun Dec 20 16:25:52 2026	superseded	bookstore-chart-0.1.0	1.0        	Install complete
+2       	Sun Dec 20 16:26:25 2026	superseded	bookstore-chart-0.1.0	1.0        	Upgrade complete
+3       	Sun Dec 20 16:26:38 2026	deployed  	bookstore-chart-0.1.0	1.0        	Rollback to 1   
+
+=== FINAL HELM IMAGE ===
+bookstore-api:1.0
+
+=== KUSTOMIZE AND HELM FILES ===
+helm/bookstore-chart/Chart.yaml
+helm/bookstore-chart/templates/_helpers.tpl
+helm/bookstore-chart/templates/configmap.yaml
+helm/bookstore-chart/templates/deployment.yaml
+helm/bookstore-chart/templates/service.yaml
+helm/bookstore-chart/values.yaml
+kustomize/base/deployment.yaml
+kustomize/base/kustomization.yaml
+kustomize/base/service.yaml
+kustomize/overlays/staging/kustomization.yaml

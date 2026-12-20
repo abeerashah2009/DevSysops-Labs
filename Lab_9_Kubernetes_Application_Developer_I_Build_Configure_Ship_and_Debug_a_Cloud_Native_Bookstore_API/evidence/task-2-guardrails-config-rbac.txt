@@ -1,0 +1,30 @@
+=== TASK 2 VERIFICATION ===
+2026-12-20T16:06:30+00:00
+
+=== NAMESPACE GUARDRAILS ===
+NAME                            REQUEST                                                                   LIMIT                                   AGE
+resourcequota/bookstore-quota   configmaps: 3/10, pods: 0/10, requests.cpu: 0/1, requests.memory: 0/1Gi   limits.cpu: 0/4, limits.memory: 0/4Gi   60s
+
+NAME                          CREATED AT
+limitrange/bookstore-limits   2026-12-20T16:05:31Z
+
+=== CONFIGMAPS AND SECRET ===
+NAME                         DATA   AGE
+configmap/bookstore-books    1      33s
+configmap/bookstore-config   2      33s
+configmap/kube-root-ca.crt   1      61s
+
+NAME                      TYPE     DATA   AGE
+secret/bookstore-secret   Opaque   1      33s
+
+NAME                          AGE
+serviceaccount/bookstore-sa   33s
+serviceaccount/default        61s
+
+Secret API key present:
+yes
+
+=== RBAC CHECKS ===
+yes
+no
+no

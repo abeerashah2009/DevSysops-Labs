@@ -1,0 +1,91 @@
+=== TASK 8: TROUBLESHOOTING AND MAINTENANCE ===
+
+=== WORKER DEPLOYMENT ===
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+bookstore-worker   1/1     1            1           6m2s
+NAME                                READY   STATUS    RESTARTS   AGE
+bookstore-worker-5bfb9c6f96-6mlrv   1/1     Running   0          3m1s
+
+=== CONFIGMAP FIX ===
+batch
+
+=== API REPLICAS RESTORED ===
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE
+bookstore-api   3/3     3            3           27m
+
+=== RESOURCE QUOTA ===
+Name:            bookstore-quota
+Namespace:       bookstore
+Resource         Used   Hard
+--------         ----   ----
+configmaps       3      10
+limits.cpu       1100m  4
+limits.memory    704Mi  4Gi
+pods             5      10
+requests.cpu     275m   1
+requests.memory  352Mi  1Gi
+
+=== QUOTA FAILURE EVENTS ===
+2m15s       Warning   FailedCreate   replicaset/bookstore-api-649dd56d6   Error creating: pods "bookstore-api-649dd56d6-hs8xf" is forbidden: exceeded quota: bookstore-quota, requested: pods=1, used: pods=10, limited: pods=10
+2m15s       Warning   FailedCreate   replicaset/bookstore-api-649dd56d6   Error creating: pods "bookstore-api-649dd56d6-h7k6g" is forbidden: exceeded quota: bookstore-quota, requested: pods=1, used: pods=10, limited: pods=10
+2m15s       Warning   FailedCreate   replicaset/bookstore-api-649dd56d6   Error creating: pods "bookstore-api-649dd56d6-lckpq" is forbidden: exceeded quota: bookstore-quota, requested: pods=1, used: pods=10, limited: pods=10
+2m15s       Warning   FailedCreate   replicaset/bookstore-api-649dd56d6   Error creating: pods "bookstore-api-649dd56d6-z75wk" is forbidden: exceeded quota: bookstore-quota, requested: pods=1, used: pods=10, limited: pods=10
+2m13s       Warning   FailedCreate   replicaset/bookstore-api-649dd56d6   (combined from similar events): Error creating: pods "bookstore-api-649dd56d6-qscc7" is forbidden: exceeded quota: bookstore-quota, requested: pods=1, used: pods=10, limited: pods=10
+
+=== EPHEMERAL DEBUGGER LOG ===
+PID   USER     TIME  COMMAND
+    1 10001     0:01 python /app/app.py
+  232 10001     0:00 sh -c ps; echo; wget -qO- http://localhost:8000/healthz; echo
+  239 10001     0:00 ps
+
+{"status": "ok"}
+
+=== NODE METRICS ===
+NAME                CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-ckad-agent-0    35m          1%       218Mi           5%          
+k3d-ckad-agent-1    40m          2%       218Mi           5%          
+k3d-ckad-server-0   116m         5%       722Mi           18%         
+
+=== POD METRICS ===
+NAME                                CPU(cores)   MEMORY(bytes)   
+bookstore-api-649dd56d6-gcwtm       1m           14Mi            
+bookstore-api-649dd56d6-ps887       1m           14Mi            
+bookstore-api-649dd56d6-qrvng       1m           14Mi            
+bookstore-logging                   1m           14Mi            
+bookstore-worker-5bfb9c6f96-6mlrv   1m           14Mi            
+
+=== MIGRATED INGRESS ===
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{},"name":"legacy-bookstore","namespace":"bookstore"},"spec":{"ingressClassName":"traefik","rules":[{"host":"legacy.bookstore.local","http":{"paths":[{"backend":{"service":{"name":"bookstore-api","port":{"number":8000}}},"path":"/","pathType":"Prefix"}]}}]}}
+  creationTimestamp: "2026-12-20T16:33:50Z"
+  generation: 1
+  name: legacy-bookstore
+  namespace: bookstore
+  resourceVersion: "3401"
+  uid: e64892f6-c996-4923-8e1b-a8fd34f19990
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: legacy.bookstore.local
+    http:
+      paths:
+      - backend:
+          service:
+            name: bookstore-api
+            port:
+              number: 8000
+        path: /
+        pathType: Prefix
+status:
+  loadBalancer:
+    ingress:
+    - ip: 172.18.0.2
+    - ip: 172.18.0.3
+    - ip: 172.18.0.4
+
+=== INGRESS HTTP TEST ===
+legacy ingress -> 200

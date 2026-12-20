@@ -1,0 +1,101 @@
+=== TASK 6: ROLLING UPDATES, ROLLBACK AND CANARY ===
+
+=== FINAL STABLE DEPLOYMENT ===
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES              SELECTOR
+bookstore-api   3/3     3            3           14m   api          bookstore-api:2.0   app=bookstore-api,track=stable
+image=bookstore-api:2.0 ready=3
+
+=== STABLE PODS ===
+NAME                            READY   STATUS    RESTARTS   AGE   TRACK
+bookstore-api-649dd56d6-gcwtm   1/1     Running   0          89s   stable
+bookstore-api-649dd56d6-ps887   1/1     Running   0          64s   stable
+bookstore-api-649dd56d6-qrvng   1/1     Running   0          77s   stable
+
+=== CANARY REMOVED ===
+Error from server (NotFound): deployments.apps "bookstore-api-canary" not found
+
+=== ROLLOUT HISTORY ===
+deployment.apps/bookstore-api 
+REVISION  CHANGE-CAUSE
+3         v2.1 broken tag
+5         v1.0 initial release
+6         v2.0 promoted after canary
+
+
+=== CANARY MANIFEST ===
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bookstore-api-canary
+  namespace: bookstore
+  labels:
+    app: bookstore-api
+    track: canary
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bookstore-api
+      track: canary
+  template:
+    metadata:
+      labels:
+        app: bookstore-api
+        track: canary
+    spec:
+      serviceAccountName: bookstore-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: api
+          image: bookstore-api:2.0
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: bookstore-config
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: books
+              mountPath: /etc/bookstore/config
+              readOnly: true
+            - name: api-secret
+              mountPath: /etc/bookstore/secret
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: books
+          configMap:
+            name: bookstore-books
+        - name: api-secret
+          secret:
+            secretName: bookstore-secret
+            defaultMode: 0440
+        - name: tmp
+          emptyDir: {}

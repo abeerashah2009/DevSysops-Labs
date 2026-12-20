@@ -1,0 +1,53 @@
+=== TASK 5: INGRESS AND NETWORK POLICIES ===
+
+=== INGRESS ===
+NAME      CONTROLLER                      PARAMETERS   AGE
+traefik   traefik.io/ingress-controller   <none>       17m
+NAME        CLASS     HOSTS             ADDRESS                            PORTS   AGE
+bookstore   traefik   bookstore.local   172.18.0.2,172.18.0.3,172.18.0.4   80      86s
+Ingress HTTP status: 200
+
+=== TRAEFIK POD LABELS ===
+NAME                       READY   STATUS    RESTARTS   AGE   LABELS
+traefik-697644c477-4j44l   1/1     Running   0          17m   app.kubernetes.io/instance=traefik-kube-system,app.kubernetes.io/managed-by=Helm,app.kubernetes.io/name=traefik,helm.sh/chart=traefik-40.1.4_up40.1.0,pod-template-hash=697644c477
+
+=== NETWORK POLICIES ===
+NAME                   POD-SELECTOR        AGE
+allow-bookstore-api    app=bookstore-api   46s
+default-deny-ingress   <none>              69s
+
+=== POLICY YAML ===
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: bookstore
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-bookstore-api
+  namespace: bookstore
+spec:
+  podSelector:
+    matchLabels:
+      app: bookstore-api
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              access: bookstore
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: traefik
+      ports:
+        - protocol: TCP
+          port: 8000

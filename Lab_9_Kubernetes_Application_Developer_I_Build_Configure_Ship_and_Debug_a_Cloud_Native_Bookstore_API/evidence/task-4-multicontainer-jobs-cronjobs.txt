@@ -1,0 +1,36 @@
+=== TASK 4: MULTI-CONTAINER PODS, JOBS AND CRONJOBS ===
+
+=== LOGGING POD ===
+NAME                READY   STATUS    RESTARTS   AGE
+bookstore-logging   2/2     Running   0          56s
+
+=== INIT CONTAINER LOG ===
+{"ready": true}
+=== INIT MARKER ===
+init done at Sun Dec 20 16:12:26 UTC 2026
+
+=== LOG SHIPPER ===
+2026-12-20T16:13:02 level=info version=1.0 client=127.0.0.1 request=""GET /api/books HTTP/1.1" 200 -"
+2026-12-20T16:13:04 level=info version=1.0 client=10.42.1.1 request=""GET /ready HTTP/1.1" 200 -"
+2026-12-20T16:13:09 level=info version=1.0 client=10.42.1.1 request=""GET /ready HTTP/1.1" 200 -"
+2026-12-20T16:13:14 level=info version=1.0 client=10.42.1.1 request=""GET /ready HTTP/1.1" 200 -"
+2026-12-20T16:13:19 level=info version=1.0 client=10.42.1.1 request=""GET /ready HTTP/1.1" 200 -"
+
+=== INVENTORY JOB ===
+NAME              STATUS     COMPLETIONS   DURATION   AGE
+inventory-check   Complete   3/3           9s         47s
+inventory-check-wdp64 found 4 books
+inventory-check-z99t4 found 4 books
+inventory-check-dp8mt found 4 books
+
+=== MANUAL CRONJOB ===
+report at 16:12:52
+{"app": "bookstore-api", "version": "1.0", "hostname": "bookstore-api-57994f68b7-ld44g", "greeting": "Welcome to the Bookstore", "log_level": "info", "api_key_length": 18}
+=== CRONJOB STATUS ===
+NAME                         SCHEDULE      TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cronjob.batch/books-report   */1 * * * *   <none>     True      0        22s             31s
+
+NAME                              STATUS     COMPLETIONS   DURATION   AGE
+job.batch/books-report-29963053   Complete   1/1           4s         23s
+job.batch/books-report-manual     Complete   1/1           4s         32s
+job.batch/inventory-check         Complete   3/3           9s         49s

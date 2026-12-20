@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bookstore-worker
+  namespace: bookstore
+  labels:
+    app: bookstore-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bookstore-worker
+  template:
+    metadata:
+      labels:
+        app: bookstore-worker
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+      containers:
+        - name: worker
+          image: bookstore-api:2.0
+          env:
+            - name: WORKER_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: bookstore-config
+                  key: WORKER_MODE
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
