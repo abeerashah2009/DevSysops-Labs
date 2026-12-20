@@ -1,0 +1,15 @@
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api   1/1     1            1           6m22s
+deployment.apps/web   1/1     1            1           6m22s
+
+NAME                       READY   STATUS    RESTARTS   AGE
+pod/api-5659bbbd76-9m6v2   1/1     Running   0          68s
+pod/web-5dc6796884-dhswb   1/1     Running   0          67s
+
+NAME          TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/api   ClusterIP   10.96.58.121    <none>        8080/TCP   6m22s
+service/web   ClusterIP   10.96.229.206   <none>        8080/TCP   6m22s
+uid=101(nginx) gid=101(nginx) groups=101(nginx)
+touch: /rootfs-test: Read-only file system
+command terminated with exit code 1
+TOKEN_NOT_MOUNTED

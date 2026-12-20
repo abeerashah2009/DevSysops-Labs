@@ -1,0 +1,20 @@
+=== NODES ===
+NAME                   STATUS   ROLES           AGE   VERSION
+secure-control-plane   Ready    control-plane   38m   v1.35.8
+secure-worker          Ready    <none>          38m   v1.35.8
+
+=== CALICO ===
+NAME        AVAILABLE   PROGRESSING   DEGRADED   SINCE   MESSAGE
+apiserver   True        False         False      5m46s   All objects available
+calico      True        False         False      5m11s   All objects available
+goldmane    True        False         False      5m26s   All objects available
+ippools     True        False         False      11m     All objects available
+tiers       True        False         False      11m     All objects available
+whisker     True        False         False      4m26s   All objects available
+
+=== REGISTRY ===
+{"repositories":["shop/api","shop/web","tigera/operator"]}
+
+=== IMAGE TAGS ===
+{"name":"shop/web","tags":["1.0"]}
+{"name":"shop/api","tags":["1.0"]}

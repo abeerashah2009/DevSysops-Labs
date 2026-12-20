@@ -1,0 +1,36 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: disallow-latest-tag
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+  - name: require-image-tag
+    match:
+      any:
+      - resources:
+          kinds: ["Pod"]
+          namespaces: ["shop"]
+    validate:
+      message: "Every container image must have an explicit tag."
+      foreach:
+      - list: "request.object.spec.containers"
+        deny:
+          conditions:
+            any:
+            - key: "{{ regex_match('^([^/]+/)*[^/:]+:[^/]+$', element.image) }}"
+              operator: Equals
+              value: false
+  - name: validate-image-tag
+    match:
+      any:
+      - resources:
+          kinds: ["Pod"]
+          namespaces: ["shop"]
+    validate:
+      message: "Using the mutable latest tag is not allowed."
+      pattern:
+        spec:
+          containers:
+          - image: "!*:latest"

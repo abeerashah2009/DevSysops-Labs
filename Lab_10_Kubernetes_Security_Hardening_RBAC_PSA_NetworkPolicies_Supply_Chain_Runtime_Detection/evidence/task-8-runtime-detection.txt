@@ -1,0 +1,56 @@
+TASK 8 - RUNTIME THREAT DETECTION
+=================================
+2026-12-20T19:35:49+00:00
+
+1. Falco DaemonSet
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   2         2         2       2            2           <none>          5m26s
+
+2. Falco Pods
+NAME          READY   STATUS    RESTARTS   AGE     IP                NODE                   NOMINATED NODE   READINESS GATES
+falco-8jblv   2/2     Running   0          5m26s   192.168.129.211   secure-control-plane   <none>           <none>
+falco-kt7h2   2/2     Running   0          5m26s   192.168.4.153     secure-worker          <none>           <none>
+
+3. Custom Rule
+driver:
+  kind: modern_ebpf
+
+tty: true
+
+falcosidekick:
+  enabled: false
+
+collectors:
+  kubernetes:
+    enabled: false
+
+customRules:
+  shop-rules.yaml: |-
+    - list: shop_network_tools
+      items: [wget, curl, nc]
+
+    - rule: Network tool launched in shop namespace
+      desc: Detect download or network utilities executed inside shop workloads
+      condition: >
+        spawned_process and container
+        and k8s.ns.name = "shop"
+        and proc.name in (shop_network_tools)
+      output: >
+        Network tool run in shop (user=%user.name cmd=%proc.cmdline
+        pod=%k8s.pod.name ns=%k8s.ns.name image=%container.image.repository)
+      priority: WARNING
+      tags: [network, custom]
+
+4. Shell and Network Detection Events
+19:32:31.863873400: Notice A shell was spawned in a container with an attached terminal | evt_type=execve user=<NA> user_uid=101 user_loginuid=-1 process=sh proc_exepath=/bin/busybox parent=<NA> command=sh -c echo attacker was here; sleep 1 terminal=34816 exe_flags=EXE_LOWER_LAYER container_id=62d5bf3a0db1 container_name=web container_image_repository=docker.io/nginxinc/nginx-unprivileged container_image_tag=1.27-alpine k8s_pod_name=web-5dc6796884-dhswb k8s_ns_name=shop
+19:32:33.266488567: Warning Network tool run in shop (user=<NA> cmd=wget -qO- -T 3 http://api:8080 pod=web-5dc6796884-dhswb ns=shop image=docker.io/nginxinc/nginx-unprivileged) container_id=62d5bf3a0db1 container_name=web container_image_repository=docker.io/nginxinc/nginx-unprivileged container_image_tag=1.27-alpine k8s_pod_name=web-5dc6796884-dhswb k8s_ns_name=shop
+19:34:49.268507644: Notice A shell was spawned in a container with an attached terminal | evt_type=execve user=<NA> user_uid=101 user_loginuid=-1 process=sh proc_exepath=/bin/busybox parent=<NA> command=sh -c echo \"Falco shell detection test\"; sleep 1 terminal=34816 exe_flags=EXE_LOWER_LAYER container_id=62d5bf3a0db1 container_name=web container_image_repository=docker.io/nginxinc/nginx-unprivileged container_image_tag=1.27-alpine k8s_pod_name=web-5dc6796884-dhswb k8s_ns_name=shop
+19:34:54.795725382: Warning Network tool run in shop (user=<NA> cmd=wget -qO- -T 3 http://api:8080 pod=web-5dc6796884-dhswb ns=shop image=docker.io/nginxinc/nginx-unprivileged) container_id=62d5bf3a0db1 container_name=web container_image_repository=docker.io/nginxinc/nginx-unprivileged container_image_tag=1.27-alpine k8s_pod_name=web-5dc6796884-dhswb k8s_ns_name=shop
+19:32:31.863893718: Notice A shell was spawned in a container with an attached terminal | evt_type=execve user=<NA> user_uid=101 user_loginuid=-1 process=sh proc_exepath=/bin/busybox parent=<NA> command=sh -c echo attacker was here; sleep 1 terminal=34816 exe_flags=EXE_LOWER_LAYER container_id=62d5bf3a0db1 container_name=<NA> container_image_repository=<NA> container_image_tag=<NA> k8s_pod_name=<NA> k8s_ns_name=<NA>
+19:34:49.268524921: Notice A shell was spawned in a container with an attached terminal | evt_type=execve user=<NA> user_uid=101 user_loginuid=-1 process=sh proc_exepath=/bin/busybox parent=<NA> command=sh -c echo \"Falco shell detection test\"; sleep 1 terminal=34816 exe_flags=EXE_LOWER_LAYER container_id=62d5bf3a0db1 container_name=<NA> container_image_repository=<NA> container_image_tag=<NA> k8s_pod_name=<NA> k8s_ns_name=<NA>
+
+5. Outsider Container Identity
+uid=101(nginx) gid=101(nginx) groups=101(nginx)
+
+6. Sensitive File Permission Test
+exit=1

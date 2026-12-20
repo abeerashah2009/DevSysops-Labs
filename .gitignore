@@ -1,1 +1,6 @@
 *.env
+
+# Lab 10 private keys
+Lab_10_Kubernetes_Security_Hardening_RBAC_PSA_NetworkPolicies_Supply_Chain_Runtime_Detection/cosign.key
+Lab_10_Kubernetes_Security_Hardening_RBAC_PSA_NetworkPolicies_Supply_Chain_Runtime_Detection/users/*.key
+/Lab_10_Kubernetes_Security_Hardening_RBAC_PSA_NetworkPolicies_Supply_Chain_Runtime_Detection/manifests/encryption-config.yaml

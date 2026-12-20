@@ -1,0 +1,24 @@
+TASK 3: LEAST PRIVILEGE RBAC
+
+NAME    AGE   SIGNERNAME                            REQUESTOR          REQUESTEDDURATION   CONDITION
+alice   45s   kubernetes.io/kube-apiserver-client   kubernetes-admin   24h                 Approved,Issued
+
+NAME                                         CREATED AT
+role.rbac.authorization.k8s.io/shop-viewer   2026-12-20T18:28:40Z
+
+NAME                                                     ROLE               AGE
+rolebinding.rbac.authorization.k8s.io/shop-viewer-devs   Role/shop-viewer   28s
+
+NAME       AGE
+shop-app   23s
+
+list pods                                yes
+get deployments.apps                     yes
+get pods --subresource=log               yes
+get secrets                              no
+create pods                              no
+create pods --subresource=exec           no
+delete deployments.apps                  no
+kube-system pods: no
+shop-app secrets: no
+automount: false

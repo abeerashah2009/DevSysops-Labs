@@ -1,0 +1,37 @@
+===== TASK 7: KYVERNO AND GATEKEEPER =====
+
+===== KYVERNO POLICIES =====
+NAME                        ADMISSION   BACKGROUND   READY   AGE   MESSAGE
+disallow-latest-tag         true        true         True    50m   Ready
+restrict-image-registries   true        true         True    50m   Ready
+
+===== GATEKEEPER CONSTRAINT TEMPLATE =====
+NAME                AGE
+k8srequiredlabels   2m45s
+
+===== GATEKEEPER CONSTRAINT =====
+NAME                 ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+ns-must-have-owner   deny
+
+===== NAMESPACE OWNER LABELS =====
+NAME                 STATUS   AGE    OWNER
+calico-system        Active   103m   platform
+default              Active   131m   platform
+falco                Active   24m    security
+gatekeeper-system    Active   48m    platform
+kube-node-lease      Active   131m   platform
+kube-public          Active   131m   platform
+kube-system          Active   131m   platform
+kyverno              Active   64m    platform
+local-path-storage   Active   131m   platform
+outsider             Active   69m    security
+shop                 Active   89m    shop-team
+tigera-operator      Active   126m   platform
+
+===== MISSING OWNER LABEL TEST =====
+EXPECTED: DENIED by Gatekeeper
+Error from server (Forbidden): admission webhook "validation.gatekeeper.sh" denied the request: [ns-must-have-owner] you must provide labels: {"owner"}
+
+===== VALID OWNER LABEL TEST =====
+EXPECTED: ALLOWED by Gatekeeper
+namespace/team-b created (server dry run)

@@ -1,0 +1,17 @@
+=== Kyverno policy status ===
+Warning: kyverno.io/v1 ClusterPolicy is deprecated and will be removed in a future release; migrate to ValidatingPolicy, MutatingPolicy, GeneratingPolicy or ImageValidatingPolicy (policies.kyverno.io), see https://kyverno.io/docs/guides/migration-to-cel/
+NAME                        ADMISSION   BACKGROUND   READY   AGE   MESSAGE
+disallow-latest-tag         true        true         True    43m   Ready
+restrict-image-registries   true        true         True    43m   Ready
+
+=== External registry test (expected DENIED) ===
+Error from server (InternalError): error when creating "STDIN": Internal error occurred: failed calling webhook "validate.kyverno.svc-fail": failed to call webhook: Post "https://kyverno-svc.kyverno.svc:443/validate/fail?timeout=10s": dial tcp 10.96.84.88:443: connect: connection refused
+
+=== Untagged image test (expected DENIED) ===
+Error from server (InternalError): error when creating "STDIN": Internal error occurred: failed calling webhook "validate.kyverno.svc-fail": failed to call webhook: Post "https://kyverno-svc.kyverno.svc:443/validate/fail?timeout=10s": dial tcp 10.96.84.88:443: connect: connection refused
+
+=== Latest tag test (expected DENIED) ===
+Error from server (InternalError): error when creating "STDIN": Internal error occurred: failed calling webhook "validate.kyverno.svc-fail": failed to call webhook: Post "https://kyverno-svc.kyverno.svc:443/validate/fail?timeout=10s": dial tcp 10.96.84.88:443: connect: connection refused
+
+=== Versioned image test (expected ACCEPTED) ===
+Error from server (InternalError): error when creating "STDIN": Internal error occurred: failed calling webhook "validate.kyverno.svc-fail": failed to call webhook: Post "https://kyverno-svc.kyverno.svc:443/validate/fail?timeout=10s": dial tcp 10.96.84.88:443: connect: connection refused
