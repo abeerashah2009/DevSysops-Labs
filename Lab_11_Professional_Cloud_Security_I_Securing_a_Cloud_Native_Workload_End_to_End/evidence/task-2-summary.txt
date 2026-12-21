@@ -1,0 +1,9 @@
+Task 2 - MinIO Object Storage Security
+MinIO health endpoint: HTTP 200
+Buckets: finance-reports, app-logs
+Plaintext was found in app-logs before encryption.
+Finance bucket SSE-S3 enabled; confidential test text not found on raw disk.
+Analyst: finance read allowed; write and other-bucket listing denied.
+App-writer: PutObject allowed; List/Get/Delete denied.
+Explicit DeleteObject deny applied to all buckets.
+Public app-logs access simulation reverted to none.

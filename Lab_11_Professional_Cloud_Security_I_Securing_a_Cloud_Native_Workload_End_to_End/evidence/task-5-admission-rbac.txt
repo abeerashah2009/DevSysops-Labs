@@ -1,0 +1,9 @@
+TASK 5.2-5.3: Kubernetes Admission Control and RBAC
+- K3s v1.35.8 cluster created with secrets-encryption flag requested.
+- shop namespace enforces Pod Security Standard restricted.
+- Privileged Pod rejected by admission.
+- Insecure Deployment Pods rejected by admission.
+- CI ServiceAccount shop-deployer created in shop namespace.
+- Role grants deployment get/list/watch/patch/update only.
+- Role grants pods and pods/log get/list/watch only.
+- No secrets, exec, create/delete deployment, or cross-namespace permissions.

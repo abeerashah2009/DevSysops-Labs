@@ -1,0 +1,5 @@
+Task 1 - Shift-Left IaC and Manifest Security Scanning
+Insecure Terraform and Kubernetes manifests scanned.
+Fixed Terraform: KMS rotation, S3 public access block, KMS encryption, versioning, restricted security group and least-privilege IAM.
+Fixed Kubernetes: restricted pod security, non-root UID/GID, RuntimeDefault seccomp, no privilege escalation, read-only root filesystem, dropped capabilities, resource limits, Secret file mount and no service-account token.
+Scan exit codes are shown in terminal output.

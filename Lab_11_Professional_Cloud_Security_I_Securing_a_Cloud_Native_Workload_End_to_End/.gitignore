@@ -1,0 +1,56 @@
+# Environment and credentials
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.token
+*token*
+*secret_id*
+*password*
+*credentials*
+
+# OpenBao and Vault data
+bao/
+vault/
+openbao/
+*-audit.json
+audit.log
+audit/
+
+# MinIO local data and sensitive files
+minio-data/
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Kubernetes sensitive configuration
+encryption-config.yaml
+kubeconfig
+.kube/
+
+# Terraform generated files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*~
+.DS_Store

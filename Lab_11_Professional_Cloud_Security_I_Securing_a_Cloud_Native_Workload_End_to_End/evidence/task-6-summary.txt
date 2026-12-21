@@ -1,0 +1,19 @@
+TASK 6: Network Segmentation and Secrets Encryption at Rest
+
+Secrets encryption:
+- Base64-encoded Kubernetes Secret value decoded successfully, proving Base64 is not encryption.
+- K3s secrets-encrypt status: Enabled.
+- Encryption provider: AES-CBC (aescbckey).
+- All server encryption hashes match.
+- Datastore state.db: 5 encrypted envelope occurrences.
+- Datastore state.db-wal: 2 encrypted envelope occurrences.
+- Plaintext Secret password occurrences across inspected files: 0.
+- ConfigMap control marker found in WAL: 2 occurrences, proving plaintext control data is readable.
+
+Network segmentation:
+- Frontend and intruder test Pods both reached shop-api before policies.
+- default-deny-ingress applied to all shop Pods.
+- allow-frontend-to-api permits role=frontend to app=shop-api on TCP 8080.
+- Frontend access after policy: allowed.
+- Intruder access after policy: blocked.
+- Trivy HIGH/CRITICAL manifest scan passed.

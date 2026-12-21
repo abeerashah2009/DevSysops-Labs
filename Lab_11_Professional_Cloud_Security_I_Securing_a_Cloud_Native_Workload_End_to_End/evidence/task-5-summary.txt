@@ -1,0 +1,33 @@
+TASK 5: Kubernetes Admission Control, Workload Identity and RBAC
+
+Cluster:
+- K3s v1.35.8+k3s1 running in k3d.
+- Kubernetes Secrets encryption enabled.
+- Encryption provider: AES-CBC.
+- Server encryption hashes match.
+
+Admission control:
+- Namespace shop enforces Pod Security Standard restricted.
+- Privileged test Pod rejected.
+- Insecure Deployment Pod creation rejected by Pod Security admission.
+
+RBAC:
+- ServiceAccount shop-deployer created in namespace shop.
+- Deployment get/list/watch/patch/update allowed.
+- Pods and pods/log get/list/watch allowed.
+- Deployment create denied.
+- Secret access denied.
+- pods/exec denied.
+- Access to deployments in default namespace denied.
+- Namespace deletion denied.
+
+OpenBao integration and workload:
+- OpenBao initialized and unsealed.
+- Hardened shop-api:1.0 image imported into k3d.
+- Kubernetes Secret shop-db created from OpenBao secret.
+- Hardened shop-api Deployment rollout successful: 1/1 available.
+- Runtime endpoint confirmed db_secret_loaded=true.
+- Application runs as UID 10001.
+- Read-only root filesystem enabled.
+- ServiceAccount cannot get Kubernetes Secrets.
+- No secret values or tokens recorded in this evidence.

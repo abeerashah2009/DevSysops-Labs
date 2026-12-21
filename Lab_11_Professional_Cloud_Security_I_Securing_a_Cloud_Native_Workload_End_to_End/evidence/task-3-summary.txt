@@ -1,0 +1,37 @@
+Task 3 - Secrets Management, Machine Identity and Encryption-as-a-Service
+
+OpenBao v2.1.0 started in dev mode and unsealed.
+File audit device enabled with hmac_accessor=false.
+KV v2 secrets stored:
+- secret/shop/db
+- secret/finance/bank
+
+Transit secrets engine enabled.
+Transit encryption key shop-key created.
+Least-privilege shop-app policy created:
+- read secret/data/shop/*
+- update transit/encrypt/shop-key
+- update transit/decrypt/shop-key
+
+AppRole shop-app created with 15m token TTL, 30m max TTL,
+4h Secret ID TTL and 5 uses.
+AppRole login successful; token policy includes shop-app.
+
+Policy tests:
+- Read own shop secret: allowed.
+- Write own shop secret: denied (403).
+- Read finance secret: denied (403).
+
+Transit encryption:
+- Initial ciphertext used key version 1.
+- Key rotated to version 2.
+- Old v1 ciphertext decrypted successfully after rotation.
+- Old ciphertext rewrapped to version 2.
+- Minimum decryption version set to 2.
+- Old v1 ciphertext rejected after minimum version update.
+- Rewrapped ciphertext decrypted successfully.
+
+Final key settings:
+- latest_version: 2
+- min_decryption_version: 2
+Audit log contained 64 entries at verification time.

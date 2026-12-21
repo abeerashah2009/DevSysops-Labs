@@ -1,0 +1,34 @@
+TASK 4: Container Image Hardening and Runtime Security
+
+INSECURE IMAGE:
+- Base image: Python 3.7 slim (outdated/EOL).
+- Trivy detected 196 OS and 15 Python HIGH/CRITICAL findings.
+- Outdated Flask, Requests, urllib3 and other vulnerable packages.
+- Dockerfile contained a baked-in database password.
+- Dockerfile findings: DS-0002 non-root USER missing; DS-0031 secret in ENV.
+
+HARDENED IMAGE:
+- Multi-stage build using Python 3.12 Alpine builder and Alpine runtime.
+- OS packages upgraded.
+- Flask 3.1.0, Werkzeug 3.1.3, Gunicorn 23.0.0.
+- Non-root UID/GID 10001.
+- No secrets in image environment variables.
+- Healthcheck configured.
+- Trivy HIGH/CRITICAL image findings: 0.
+- Trivy Dockerfile HIGH/CRITICAL findings: 0.
+
+RUNTIME SECURITY:
+- Read-only root filesystem.
+- Temporary writable /tmp.
+- All Linux capabilities dropped.
+- no-new-privileges enabled.
+- Application endpoint returned HTTP success.
+- Service: shop-api, version 1.0, UID 10001.
+- db_secret_loaded=false as expected without mounted secret.
+
+SECURITY GATES:
+- Hardened image: exit 0 (PASS).
+- Insecure image: rejected (PASS).
+
+IMAGE SIZE:
+- Hardened image smaller than insecure image.

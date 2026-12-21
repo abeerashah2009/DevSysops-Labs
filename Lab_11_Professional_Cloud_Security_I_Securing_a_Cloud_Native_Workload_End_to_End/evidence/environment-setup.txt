@@ -1,0 +1,9 @@
+Mon Dec 21 07:24:05 UTC 2026
+Docker version 29.9.0, build f415da8
+Version: 0.69.3
+Client Version: v1.35.8
+k3d version v5.9.0
+mc version DEVELOPMENT.GOGET (commit-id=DEVELOPMENT.GOGET)
+minio version DEVELOPMENT.GOGET (commit-id=DEVELOPMENT.GOGET)
+Trivy vulnerability database: downloaded
+Docker hello-world: successful

@@ -1,0 +1,10 @@
+Task 8: Automated Pre-Deployment Security Gate
+
+- Implemented all seven TODOs in security-gate.sh.
+- Hardened build: all 8 checks PASS; exit code 0.
+- Insecure build: 4 checks FAIL; exit code 1.
+- TODO count: 0.
+- Anonymous object-storage access test: gate correctly detected public access.
+- Restored finance-reports bucket to private.
+- Final anonymous HTTP response: 403.
+- Gate is fail-closed and supports IAC_DIR, K8S_DIR, APP_DIR and IMAGE overrides.
