@@ -1,0 +1,9 @@
+Task 4 - REST API Automation
+Mon Dec 21 08:40:44 UTC 2026
+HTTPBin baseline: status/503, delay/3, bearer unauthenticated/authenticated
+API retries, timeout classification, POST summary, bearer token and API-down recovery tested.
+Final checks:
+PATH                 RESULT  STATUS  ELAPSED  ERROR
+/get                 OK      200     0.01     -
+/status/200          OK      200     0.00     -
+POST /post -> 200; server received parsed=1000 error_rate_5xx=20.0

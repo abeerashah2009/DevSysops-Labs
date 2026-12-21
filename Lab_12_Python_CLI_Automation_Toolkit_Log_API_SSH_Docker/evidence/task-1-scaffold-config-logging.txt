@@ -1,0 +1,18 @@
+Task 1 - Project Scaffold, Configuration and Logging
+Date: 2026-12-21T08:36:53+00:00
+Python: Python 3.12.3
+Virtual environment: /home/ubuntu/opstool/.venv/bin/python
+Configuration sections:
+['api', 'docker', 'logging', 'logs', 'ssh']
+Paramiko: 3.4.0
+Fabric: 3.2.2
+Git commit: eb1c0ad36ee84e1e28aa2557c5404465726bd3d4
+Tracked files:
+.gitignore
+config.yaml
+image-pins.txt
+pyproject.toml
+requirements.lock
+src/opstool/__init__.py
+src/opstool/config.py
+src/opstool/logsetup.py

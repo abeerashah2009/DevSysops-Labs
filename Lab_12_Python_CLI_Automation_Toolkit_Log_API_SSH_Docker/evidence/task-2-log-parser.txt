@@ -1,0 +1,11 @@
+Task 2 - Log Parser Library and argparse CLI
+Date: 2026-12-21T08:38:06+00:00
+Generated log lines: 1003
+Parser edge case:
+0 None 0.0
+JSON summary:
+{"parsed":1000,"malformed":3,"total_bytes":509500,"error_rate_5xx":20.0,"top":["10.0.0.5",400]}
+Verbose malformed-line diagnostics:
+DEBUG __main__: line 101 malformed: ### corrupted line written during log rotation ###
+DEBUG __main__: line 502 malformed: ### corrupted line written during log rotation ###
+DEBUG __main__: line 903 malformed: ### corrupted line written during log rotation ###

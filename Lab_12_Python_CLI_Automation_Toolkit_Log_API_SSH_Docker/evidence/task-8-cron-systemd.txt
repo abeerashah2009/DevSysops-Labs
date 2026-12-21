@@ -1,0 +1,84 @@
+TASK 8 - CRON, SYSTEMD TIMER AND SELF-HEALING
+Date: Mon Dec 21 08:48:46 UTC 2026
+
+Healthcheck script:
+#!/usr/bin/env bash
+set -euo pipefail
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$PROJECT_DIR"
+OPSTOOL="$PROJECT_DIR/.venv/bin/opstool"
+STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+echo "[$STAMP] run started (user=$(id -un))"
+"$OPSTOOL" logs report --output "reports/report-$STAMP.html"
+"$OPSTOOL" docker restart-unhealthy
+"$OPSTOOL" api check --path /get || echo "[$STAMP] api check failed (non-fatal)"
+echo "[$STAMP] run finished"
+
+Cron execution:
+[20261221T084801Z] run started (user=ubuntu)
+2026-12-21 08:48:03,056 INFO     opstool: parsed 1000/1003 lines from data/access.log
+2026-12-21 08:48:03,066 INFO     opstool: report written to reports/report-20261221T084801Z.html
+reports/report-20261221T084801Z.html
+OK          opstool-web (status=running, health=healthy)
+checked 1 container(s), restarted 0
+PATH                 RESULT  STATUS  ELAPSED  ERROR
+/get                 OK      200     0.01     -
+[20261221T084801Z] run finished
+
+Systemd service:
+○ opstool-health.service - opstool scheduled health run
+     Loaded: loaded (/etc/systemd/system/opstool-health.service; static)
+     Active: inactive (dead) since Mon 2026-12-21 08:48:43 UTC; 3s ago
+TriggeredBy: ● opstool-health.timer
+    Process: 54140 ExecStart=/home/ubuntu/opstool/bin/opstool-healthcheck.sh (code=exited, status=0/SUCCESS)
+   Main PID: 54140 (code=exited, status=0/SUCCESS)
+        CPU: 1.469s
+
+Dec 21 08:48:42 ip-172-31-10-103 opstool-healthcheck.sh[54150]: 2026-12-21 08:48:42,236 INFO     opstool: report written to reports/report-20261221T084841Z.html
+Dec 21 08:48:42 ip-172-31-10-103 opstool-healthcheck.sh[54150]: reports/report-20261221T084841Z.html
+Dec 21 08:48:42 ip-172-31-10-103 opstool-healthcheck.sh[54155]: RESTARTED   opstool-web (status=exited, health=unhealthy)
+Dec 21 08:48:42 ip-172-31-10-103 opstool-healthcheck.sh[54155]: checked 1 container(s), restarted 1
+Dec 21 08:48:43 ip-172-31-10-103 opstool-healthcheck.sh[54290]: PATH                 RESULT  STATUS  ELAPSED  ERROR
+Dec 21 08:48:43 ip-172-31-10-103 opstool-healthcheck.sh[54290]: /get                 OK      200     0.00     -
+Dec 21 08:48:43 ip-172-31-10-103 opstool-healthcheck.sh[54140]: [20261221T084841Z] run finished
+Dec 21 08:48:43 ip-172-31-10-103 systemd[1]: opstool-health.service: Deactivated successfully.
+Dec 21 08:48:43 ip-172-31-10-103 systemd[1]: Finished opstool-health.service - opstool scheduled health run.
+Dec 21 08:48:43 ip-172-31-10-103 systemd[1]: opstool-health.service: Consumed 1.469s CPU time.
+
+Systemd timer:
+NEXT                            LEFT LAST PASSED UNIT                 ACTIVATES
+Mon 2026-12-21 08:50:08 UTC 1min 21s -         - opstool-health.timer opstool-health.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+
+Service journal:
+Dec 21 08:48:17 ip-172-31-10-103 systemd[1]: Starting opstool-health.service - opstool scheduled health run...
+Dec 21 08:48:17 ip-172-31-10-103 opstool-healthcheck.sh[53090]: [20261221T084817Z] run started (user=ubuntu)
+Dec 21 08:48:18 ip-172-31-10-103 opstool-healthcheck.sh[53099]: 2026-12-21 08:48:18,162 INFO     opstool: parsed 1000/1003 lines from data/access.log
+Dec 21 08:48:18 ip-172-31-10-103 opstool-healthcheck.sh[53099]: 2026-12-21 08:48:18,169 INFO     opstool: report written to reports/report-20261221T084817Z.html
+Dec 21 08:48:18 ip-172-31-10-103 opstool-healthcheck.sh[53099]: reports/report-20261221T084817Z.html
+Dec 21 08:48:18 ip-172-31-10-103 opstool-healthcheck.sh[53101]: OK          opstool-web (status=running, health=healthy)
+Dec 21 08:48:18 ip-172-31-10-103 opstool-healthcheck.sh[53101]: checked 1 container(s), restarted 0
+Dec 21 08:48:19 ip-172-31-10-103 opstool-healthcheck.sh[53150]: PATH                 RESULT  STATUS  ELAPSED  ERROR
+Dec 21 08:48:19 ip-172-31-10-103 opstool-healthcheck.sh[53150]: /get                 OK      200     0.00     -
+Dec 21 08:48:19 ip-172-31-10-103 opstool-healthcheck.sh[53090]: [20261221T084817Z] run finished
+Dec 21 08:48:19 ip-172-31-10-103 systemd[1]: opstool-health.service: Deactivated successfully.
+Dec 21 08:48:19 ip-172-31-10-103 systemd[1]: Finished opstool-health.service - opstool scheduled health run.
+Dec 21 08:48:19 ip-172-31-10-103 systemd[1]: opstool-health.service: Consumed 1.531s CPU time.
+Dec 21 08:48:41 ip-172-31-10-103 systemd[1]: Starting opstool-health.service - opstool scheduled health run...
+Dec 21 08:48:41 ip-172-31-10-103 opstool-healthcheck.sh[54140]: [20261221T084841Z] run started (user=ubuntu)
+Dec 21 08:48:42 ip-172-31-10-103 opstool-healthcheck.sh[54150]: 2026-12-21 08:48:42,229 INFO     opstool: parsed 1000/1003 lines from data/access.log
+Dec 21 08:48:42 ip-172-31-10-103 opstool-healthcheck.sh[54150]: 2026-12-21 08:48:42,236 INFO     opstool: report written to reports/report-20261221T084841Z.html
+Dec 21 08:48:42 ip-172-31-10-103 opstool-healthcheck.sh[54150]: reports/report-20261221T084841Z.html
+Dec 21 08:48:42 ip-172-31-10-103 opstool-healthcheck.sh[54155]: RESTARTED   opstool-web (status=exited, health=unhealthy)
+Dec 21 08:48:42 ip-172-31-10-103 opstool-healthcheck.sh[54155]: checked 1 container(s), restarted 1
+Dec 21 08:48:43 ip-172-31-10-103 opstool-healthcheck.sh[54290]: PATH                 RESULT  STATUS  ELAPSED  ERROR
+Dec 21 08:48:43 ip-172-31-10-103 opstool-healthcheck.sh[54290]: /get                 OK      200     0.00     -
+Dec 21 08:48:43 ip-172-31-10-103 opstool-healthcheck.sh[54140]: [20261221T084841Z] run finished
+Dec 21 08:48:43 ip-172-31-10-103 systemd[1]: opstool-health.service: Deactivated successfully.
+Dec 21 08:48:43 ip-172-31-10-103 systemd[1]: Finished opstool-health.service - opstool scheduled health run.
+Dec 21 08:48:43 ip-172-31-10-103 systemd[1]: opstool-health.service: Consumed 1.469s CPU time.
+
+Container state after recovery:
+/opstool-web running starting

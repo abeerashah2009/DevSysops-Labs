@@ -1,0 +1,15 @@
+Task 5 - Remote SSH Automation
+Mon Dec 21 08:42:17 UTC 2026
+SSH target: target1 on 127.0.0.1:2222
+Host key fingerprint verified against the container host public key.
+Paramiko remote commands, exit-code propagation, Fabric facts and report upload tested.
+{
+  "target1": {
+    "hostname": "target1",
+    "kernel": "7.0.0-1014-aws",
+    "os": "Alpine Linux v3.24",
+    "disk_root_pct": "34%",
+    "load_1m": "0.89"
+  }
+}
+UPLOAD_OK

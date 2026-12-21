@@ -1,0 +1,10 @@
+Task 3 - Click CLI and Jinja2 HTML Reports
+Date: 2026-12-21T08:39:05+00:00
+CLI version: opstool, version 0.1.0
+JSON summary:
+{"parsed":1000,"malformed":3,"error_rate_5xx":20.0}
+Threshold exit codes: 5%=3, 25%=0
+HTML report: reports/report-20261221T083904Z.html
+<p class="alert">ALERT: 5xx error rate 20.0% exceeds 5.0%</p>
+Status rows: 5
+Alert count in /tmp/t3.html: 1
