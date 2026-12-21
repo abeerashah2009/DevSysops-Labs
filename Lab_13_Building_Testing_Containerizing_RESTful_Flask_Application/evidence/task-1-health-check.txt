@@ -1,0 +1,11 @@
+TASK 1 - HEALTH ENDPOINT VERIFICATION
+2026-12-21T09:01:52+00:00
+GET /api/health
+{
+  "status": "ok",
+  "version": "0.1.0-dev"
+}
+Health HTTP status:
+200
+Unknown route HTTP status:
+404

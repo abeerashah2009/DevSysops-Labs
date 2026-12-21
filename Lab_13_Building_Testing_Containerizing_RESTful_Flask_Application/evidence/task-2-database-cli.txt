@@ -1,0 +1,66 @@
+TASK 2 - DATABASE, ORM, CLI AND JSON ERRORS
+2026-12-21T09:02:54+00:00
+
+CLI commands:
+Usage: flask [OPTIONS] COMMAND [ARGS]...
+
+  A general utility script for Flask applications.
+
+  An application to load must be given with the '--app' option, 'FLASK_APP'
+  environment variable, or with a 'wsgi.py' or 'app.py' file in the current
+  directory.
+
+Options:
+  -e, --env-file FILE   Load environment variables from this file. python-
+                        dotenv must be installed.
+  -A, --app IMPORT      The Flask application or factory function to load, in
+                        the form 'module:name'. Module can be a dotted import
+                        or file path. Name is not required if it is 'app',
+                        'application', 'create_app', or 'make_app', and can be
+                        'name(args)' to pass arguments.
+  --debug / --no-debug  Set debug mode.
+  --version             Show the Flask version.
+  --help                Show this message and exit.
+
+Commands:
+  init-db  Create all database tables (safe to run repeatedly).
+  routes   Show the routes for the app.
+  run      Run a development server.
+  seed-db  Insert sample items that do not already exist.
+  shell    Run a shell in the app context.
+
+Database schema:
+CREATE TABLE items (
+	id INTEGER NOT NULL,
+	name VARCHAR(80) NOT NULL,
+	category VARCHAR(40) NOT NULL,
+	quantity INTEGER NOT NULL,
+	location VARCHAR(80) NOT NULL,
+	created_at DATETIME NOT NULL,
+	PRIMARY KEY (id),
+	UNIQUE (name)
+);
+
+Seeded records:
+id  name               category     quantity  location
+--  -----------------  -----------  --------  -----------
+1   ThinkPad T14       laptops      12        Store A
+2   Dell 24in Monitor  displays     3         Store A
+3   Cisco 2960 Switch  network      2         Server Room
+4   Cat6 Cable 2m      network      140       Store B
+5   USB-C Dock         accessories  0         Store B
+
+ORM low-stock query:
+<Item 5 'USB-C Dock' qty=0>
+<Item 3 'Cisco 2960 Switch' qty=2>
+<Item 2 'Dell 24in Monitor' qty=3>
+
+Registered routes:
+Endpoint      Methods  Rule
+------------  -------  -----------------------
+api.health    GET      /api/health
+static        GET      /static/<path:filename>
+views.report  GET      /report
+
+Database item count:
+5

@@ -1,0 +1,42 @@
+TASK 3 - REST API CRUD, VALIDATION AND ERROR HANDLING
+2026-12-21T09:04:00+00:00
+
+Health response:
+{
+  "database": "ok",
+  "status": "ok",
+  "version": "0.1.0-dev"
+}
+
+Network category response:
+<html>
+<head>
+    <title>502 Bad Gateway</title>
+</head>
+<body>
+    <h1>502 Bad Gateway</h1>
+    <p>[Errno 111] Connect call failed (&#x27;127.0.0.1&#x27;, 5000)</p>
+</body>
+</html>
+Create response:
+{"category":"security","created_at":"2026-12-21T09:03:59.768574","id":6,"location":"Safe 1","name":"Yubikey 5","quantity":25}
+
+Create Location:
+Location: /api/items/6
+
+Application log:
+[2026-12-21 09:03:59,777] INFO in routes: Created item id=6 name=Yubikey 5
+[2026-12-21 09:03:59,921] INFO in routes: Updated item id=6
+[2026-12-21 09:03:59,964] INFO in routes: Deleted item id=6
+
+Routes:
+Endpoint         Methods  Rule
+---------------  -------  ------------------------
+api.create_item  POST     /api/items
+api.delete_item  DELETE   /api/items/<int:item_id>
+api.get_item     GET      /api/items/<int:item_id>
+api.health       GET      /api/health
+api.list_items   GET      /api/items
+api.update_item  PUT      /api/items/<int:item_id>
+static           GET      /static/<path:filename>
+views.report     GET      /report

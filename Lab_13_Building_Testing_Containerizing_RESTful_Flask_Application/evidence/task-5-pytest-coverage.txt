@@ -1,0 +1,26 @@
+Task 5 - Automated Testing and Coverage
+2026-12-21T09:06:59+00:00
+pytest configuration: pytest.ini
+Fixtures: isolated in-memory TestConfig database
+Tests: 11
+Regression test: DELETE 200 mutation detected; original route restored.
+Real database item count:
+5
+Final test result:
+11 passed in 0.25s
+Coverage summary:
+...........                                                              [100%]
+
+---------- coverage: platform linux, python 3.12.3-final-0 -----------
+Name                Stmts   Miss  Cover   Missing
+-------------------------------------------------
+app/__init__.py        23      0   100%
+app/commands.py        19     10    47%   19-20, 25-34
+app/extensions.py       2      0   100%
+app/models.py          14      1    93%   29
+app/routes.py         101     11    89%   25, 39, 57-60, 81, 118, 127-129
+app/views.py            8      0   100%
+-------------------------------------------------
+TOTAL                 167     22    87%
+
+11 passed in 0.43s

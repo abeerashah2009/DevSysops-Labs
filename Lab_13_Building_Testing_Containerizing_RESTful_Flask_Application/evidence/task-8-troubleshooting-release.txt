@@ -1,0 +1,26 @@
+Task 8 - Troubleshooting Drills and Release Preparation
+2026-12-21T09:21:21+00:00
+
+DRILL A - PORT CONFLICT
+Port 8000 is free
+
+DRILL B - BIND MOUNT PERMISSIONS
+Temporary directory cleaned
+
+DRILL C - HEALTH CHECK
+Broken image returned unhealthy; wrong health URL returned HTTP 404.
+Broken container and image removed.
+
+FINAL PYTEST
+...........                                                              [100%]
+11 passed in 0.19s
+
+CONTAINER
+inventory Up 4 minutes (healthy)
+
+IMAGE TAGS
+inventory-api:1.0.0
+inventory-api:latest
+
+PORT 8000
+0

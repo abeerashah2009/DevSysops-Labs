@@ -1,0 +1,23 @@
+Task 6 - Environment Configuration and Gunicorn
+2026-12-21T09:13:55+00:00
+Gunicorn version:
+gunicorn (version 22.0.0)
+Configuration check:
+Gunicorn configuration:
+import multiprocessing
+import os
+
+bind = os.environ.get("GUNICORN_BIND", "127.0.0.1:8000")
+workers = int(os.environ.get("GUNICORN_WORKERS", multiprocessing.cpu_count() * 2 + 1))
+accesslog = os.environ.get("GUNICORN_ACCESS_LOG", "-")
+errorlog = os.environ.get("GUNICORN_ERROR_LOG", "-")
+loglevel = os.environ.get("GUNICORN_LOG_LEVEL", "info")
+timeout = 30
+Worker boot events:
+6
+Access log requests:
+20
+Reload events:
+1
+Server stopped:
+no gunicorn running

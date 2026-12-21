@@ -1,0 +1,44 @@
+TASK 1 - PROJECT SCAFFOLD AND APPLICATION FACTORY
+2026-12-21T09:01:27+00:00
+Python 3.12.3
+Package           Version
+----------------- -------
+blinker           1.9.0
+click             8.5.1
+coverage          7.18.0
+Flask             3.0.3
+Flask-SQLAlchemy  3.1.1
+greenlet          3.5.6
+gunicorn          22.0.0
+iniconfig         2.3.1
+itsdangerous      2.2.0
+Jinja2            3.1.4
+MarkupSafe        3.0.4
+packaging         26.4
+pip               24.0
+pluggy            1.7.0
+pytest            8.2.2
+pytest-cov        5.0.0
+SQLAlchemy        2.0.31
+typing_extensions 4.16.0
+Werkzeug          3.0.3
+['/api/health', '/static/<path:filename>']
+Health endpoint:
+<html>
+<head>
+    <title>502 Bad Gateway</title>
+</head>
+<body>
+    <h1>502 Bad Gateway</h1>
+    <p>[Errno 111] Connect call failed (&#x27;127.0.0.1&#x27;, 5000)</p>
+</body>
+</html>Server log:
+nohup: ignoring input
+ * Serving Flask app 'wsgi'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [21/Dec/2026 09:01:26] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 09:01:26] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 09:01:26] "[33mGET /api/nothing HTTP/1.1[0m" 404 -
