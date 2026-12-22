@@ -1,0 +1,18 @@
+Lab 15 - Vagrant Docker Provider
+Date: 2026-12-22T08:22:03+00:00
+OS: Ubuntu 24.04.5 LTS
+CPU: 2
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.6Gi       430Mi        14Mi       2.0Gi       2.1Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G  8.3G   20G  30% /
+
+Vagrant 2.4.9
+Docker version 29.9.0, build f415da8
+Docker Compose version v5.6.0
+Docker server: 29.9.0
+
+VAGRANT_CHECKPOINT_DISABLE=1
+VAGRANT_DEFAULT_PROVIDER=docker
+VAGRANT_NO_PARALLEL=1

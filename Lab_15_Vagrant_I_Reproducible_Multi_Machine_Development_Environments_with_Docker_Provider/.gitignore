@@ -1,0 +1,9 @@
+
+# Generated Vagrant state
+.vagrant/
+
+# Temporary and cache files
+__pycache__/
+*.pyc
+*.swp
+*.tmp

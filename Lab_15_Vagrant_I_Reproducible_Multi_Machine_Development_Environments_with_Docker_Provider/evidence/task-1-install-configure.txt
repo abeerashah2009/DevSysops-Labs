@@ -1,0 +1,45 @@
+TASK 1 - Docker and Vagrant Installation
+Date: 2026-12-22T08:23:49+00:00
+
+Docker repository:
+/etc/apt/sources.list.d/docker.sources:URIs: https://download.docker.com/linux/ubuntu
+
+Docker:
+Docker version 29.9.0, build f415da8
+Docker server: 29.9.0
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+
+Docker group:
+docker adm cdrom sudo dip lxd ubuntu
+
+Vagrant:
+Vagrant 2.4.9
+gdm3
+nice-dcv-server
+nice-dcv-web-viewer
+nice-xdcv
+vagrant
+
+Vagrant plugins:
+No plugins installed.
+
+Vagrant boxes:
+There are no installed boxes! Use `vagrant box add` to add some.
+
+Vagrant environments:
+id       name   provider state  directory
+--------------------------------------------------------------------
+There are no active Vagrant environments on this computer! Or,
+you haven't destroyed and recreated Vagrant environments that were
+started with an older version of Vagrant.
+
+Helper tools:
+ii  ca-certificates 20261130ubuntu0.24.04.1 all          Common CA certificates
+ii  curl            8.5.0-2ubuntu10.17      amd64        command line tool for transferring data with URL syntax
+ii  gnupg           2.4.4-2ubuntu17.7       all          GNU privacy guard - a free PGP replacement
+ii  jq              1.7.1-3ubuntu0.24.04.2  amd64        lightweight and flexible command-line JSON processor
+ii  lsb-release     12.0-2                  all          Linux Standard Base version reporting utility (minimal implementation)
+ii  tree            2.1.1-2ubuntu3.24.04.2  amd64        displays an indented directory tree, in color
+ii  wget            1.21.4-1ubuntu4.5       amd64        retrieves files from the web
+
+TASK 1 OK

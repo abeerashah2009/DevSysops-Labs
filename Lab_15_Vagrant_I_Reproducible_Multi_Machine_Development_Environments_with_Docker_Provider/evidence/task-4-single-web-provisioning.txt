@@ -1,0 +1,26 @@
+TASK 4 - Provisioning a Single Web Machine
+2026-12-22T08:30:58+00:00
+
+Current machine states:
+
+default                   running (docker)
+
+The container is created and running. You can stop it using
+`vagrant halt`, see logs with `vagrant docker-logs`, and
+kill/destroy it with `vagrant destroy`.
+
+HTTP header:
+HTTP/1.1 200 OK
+X-Acme-Env: dev
+
+Health endpoint:
+ok
+
+Nginx configuration:
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+Site links:
+links-ok
+
+TASK 4 OK

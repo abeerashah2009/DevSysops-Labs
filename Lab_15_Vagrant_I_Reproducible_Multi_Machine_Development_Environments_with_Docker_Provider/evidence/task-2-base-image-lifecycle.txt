@@ -1,0 +1,11 @@
+TASK 2 - Base Image and Vagrant Lifecycle
+Date: 2026-12-22T08:26:17+00:00
+Image:
+acme/ubuntu-ssh
+Vagrant:
+Vagrant 2.4.9
+Final state:
+not_created
+Remaining acme-hello containers:
+0
+TASK 2 OK

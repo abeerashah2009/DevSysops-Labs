@@ -1,0 +1,21 @@
+TASK 5 - Parameterised Vagrantfiles
+2026-12-22T08:32:43+00:00
+
+env_name: staging
+web_port: 8081
+site_dir: ./site
+
+Current machine states:
+
+default                   running (docker)
+
+The container is created and running. You can stop it using
+`vagrant halt`, see logs with `vagrant docker-logs`, and
+kill/destroy it with `vagrant destroy`.
+
+HTTP/1.1 200 OK
+X-Acme-Env: staging
+
+Release 2025.1 deployed
+
+TASK 5 OK

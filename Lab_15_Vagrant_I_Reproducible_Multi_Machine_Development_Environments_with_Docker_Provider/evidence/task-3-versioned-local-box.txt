@@ -1,0 +1,43 @@
+TASK 3 - Versioned Local Vagrant Box
+Date: 2026-12-22T08:28:02+00:00
+
+Box contents:
+metadata.json
+Vagrantfile
+
+Catalog:
+{
+  "name": "acme/ubuntu-ssh",
+  "description": "Acme Ubuntu 24.04 SSH-ready base (docker provider)",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "providers": [
+        {
+          "name": "docker",
+          "architecture": "amd64",
+          "default_architecture": true,
+          "url": "file:///home/ubuntu/DevSysops-Labs/Lab_15_Vagrant_I_Reproducible_Multi_Machine_Development_Environments_with_Docker_Provider/boxes/acme-ubuntu-ssh-1.0.0.box",
+          "checksum_type": "sha256",
+          "checksum": "cefce08e0aca50687455f2f96bef9ddeb148d8855fc2afe2bebd3ce348c6ad13"
+        }
+      ]
+    }
+  ]
+}
+
+Installed box:
+acme/ubuntu-ssh (docker, 1.0.0, (amd64))
+
+Checksum:
+cefce08e0aca50687455f2f96bef9ddeb148d8855fc2afe2bebd3ce348c6ad13
+
+Web-single Vagrantfile:
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "acme/ubuntu-ssh"
+end
+
+TASK 3 OK
