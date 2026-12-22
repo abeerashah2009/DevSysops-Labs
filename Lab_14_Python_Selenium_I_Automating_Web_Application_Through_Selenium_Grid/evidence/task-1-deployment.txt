@@ -1,0 +1,11 @@
+Task 1 - OpsInventory and Selenium Grid
+Tue Dec 22 07:59:33 UTC 2026
+NAME              IMAGE                                        COMMAND                  SERVICE   CREATED          STATUS          PORTS
+opsinv-app        opsinventory:1.0                             "python app.py"          app       33 seconds ago   Up 32 seconds   0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp
+selenium-chrome   selenium/standalone-chrome:4.21.0-20240517   "/opt/bin/entry_poin…"   chrome    33 seconds ago   Up 31 seconds   0.0.0.0:4444->4444/tcp, [::]:4444->4444/tcp, 5900/tcp
+{
+  "ready": true
+}
+ok
+{"categories":[{"name":"Hardware","qty":10},{"name":"Network","qty":3},{"name":"Software","qty":25}],"total":38}
+ok

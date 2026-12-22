@@ -1,0 +1,18 @@
+Task 3 - Locator Strategies and Table Extraction
+Tue Dec 22 08:04:13 UTC 2026
+
+Syntax: PASS
+
+Logged in as: admin
+Rows found: 5
+HW-001 | Rack Server R740 | Hardware | 4 | yes
+HW-002 | Core Switch 48p | Network | 2 | yes
+SW-001 | Backup Agent | Software | 25 | no
+NW-001 | Edge Firewall | Network | 1 | yes
+HW-003 | UPS 3kVA | Hardware | 6 | no
+Critical items: 3
+Total units: 38
+Nav links: ['Inventory', 'Add item', 'Reports', 'Logout']
+Add item href: http://app:5000/add
+Partial link match: Logout
+Default qty (By.NAME): 1

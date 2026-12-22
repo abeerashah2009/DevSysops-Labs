@@ -1,0 +1,12 @@
+Task 5 - Synchronisation and Explicit Waits
+Tue Dec 22 08:07:10 UTC 2026
+
+Syntax: PASS
+
+Explicit wait verification:
+Status before: Loading report...
+Short-timeout demo: TimeoutException after 1.2s
+Report ready after 2.9s
+Rows: ['Hardware: 10', 'Network: 3', 'Software: 25']
+Alert text: Export queued: 38 units
+Status after alert: Report ready

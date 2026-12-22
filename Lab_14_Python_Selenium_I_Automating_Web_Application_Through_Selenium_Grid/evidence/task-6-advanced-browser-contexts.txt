@@ -1,0 +1,17 @@
+Task 6 - Alerts, Stale Elements, Frames, Windows and Cookies
+Tue Dec 22 08:08:06 UTC 2026
+Syntax: PASS
+Confirm text: Delete SW-001?
+After dismiss, SW-001 rows: 1
+Flash: Item SW-001 deleted
+Old row reference is stale (page was reloaded)
+Rows via JavaScript: 4
+Inside iframe: All systems nominal
+Back in main page, heading: Reports
+New window title: Status Widget
+Windows open: 1, current title: Reports - OpsInventory
+Session cookie present: True, httpOnly: True
+After deleting cookies, title: Sign in - OpsInventory
+
+Remaining Grid sessions:
+0

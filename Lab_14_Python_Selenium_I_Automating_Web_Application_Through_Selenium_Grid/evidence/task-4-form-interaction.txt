@@ -1,0 +1,24 @@
+Task 4 - Form Interaction: Inputs, Dropdowns and Checkboxes
+Tue Dec 22 08:05:54 UTC 2026
+
+Syntax: PASS
+
+Default qty value: 1
+Category options: ['-- choose --', 'Hardware', 'Software', 'Network']
+Selected category: Hardware
+Critical checked: True
+Flash: Item 'Spare SSD 1TB' added as HW-101
+Row present for HW-101: True
+Item count text: 6 items
+--- negative case ---
+Flash: Name and category are required
+Still on: http://app:5000/add
+
+Backend verification:
+{
+  "category": "Hardware",
+  "critical": true,
+  "name": "Spare SSD 1TB",
+  "qty": 10,
+  "sku": "HW-101"
+}
